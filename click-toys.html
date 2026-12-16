@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click toys — Leo's homepage</title>
+<meta name="description" content="A drawer of tiny click toys. No goal, no score, no point — poke around, then head back.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #0b1020;
+    --ink-soft:   #151d33;
+    --text:       #0f172a;
+    --muted:      #5b6784;
+    --line:       #e4e8f0;
+    --bg:         #f6f8fc;
+    --card:       #ffffff;
+    --accent:     #4f46e5;
+    --accent-2:   #0ea5e9;
+    --accent-soft:#eef0ff;
+    --radius:     18px;
+    --maxw:       1120px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; scroll-padding-top:76px; }
+
+  body{
+    margin:0;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:clip;
+  }
+
+  h1,h2,h3,.brand{ font-family:'Space Grotesk', 'Inter', sans-serif; letter-spacing:-0.02em; }
+
+  a{ color:inherit; }
+  button{ font:inherit; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,16,32,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    color:#fff; font-weight:700; font-size:1.02rem; letter-spacing:-0.01em;
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none;
+  }
+  .brand span{
+    display:inline-grid; place-items:center;
+    width:28px; height:28px; border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-size:.78rem; font-weight:700; color:#fff;
+  }
+
+  /* "More" dropdown */
+  .nav-more{ position:relative; }
+  .nav-more-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 12px; border-radius:9px;
+    color:#c3cce0; font-size:.9rem; font-weight:500;
+    cursor:pointer; user-select:none; list-style:none;
+    transition:background .18s, color .18s;
+  }
+  .nav-more-toggle::-webkit-details-marker{ display:none; }
+  .nav-more-toggle:hover,
+  .nav-more-toggle:focus-visible,
+  .nav-more[open] .nav-more-toggle{
+    background:rgba(255,255,255,.09); color:#fff;
+  }
+  .nav-more-toggle:focus-visible{ outline:2px solid #8ab4ff; outline-offset:2px; }
+  .nav-more-caret{ font-size:.72rem; line-height:1; transition:transform .18s; }
+  .nav-more[open] .nav-more-caret{ transform:rotate(180deg); }
+  .nav-more-menu{
+    position:absolute; top:calc(100% + 10px); right:0; z-index:60;
+    display:grid; gap:2px; padding:7px;
+    min-width:184px; max-width:calc(100vw - 32px);
+    background:#131b31;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:13px;
+    box-shadow:0 18px 42px -12px rgba(0,0,0,.65);
+  }
+  .nav-more-menu a{
+    display:block; padding:10px 12px; border-radius:8px;
+    color:#cbd5ea; font-size:.9rem; font-weight:500; text-decoration:none;
+    white-space:nowrap;
+    transition:background .18s, color .18s;
+  }
+  .nav-more-menu a:hover,
+  .nav-more-menu a:focus-visible{ background:rgba(255,255,255,.08); color:#fff; }
+  .nav-more-menu a:focus-visible{ outline:2px solid #8ab4ff; outline-offset:2px; }
+  .nav-more-menu a[aria-current="page"]{ background:rgba(255,255,255,.1); color:#fff; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 560px at 12% -15%, #2b3a7a 0%, transparent 62%),
+      radial-gradient(900px 520px at 92% 4%, #0d5c6b 0%, transparent 58%),
+      var(--ink);
+    color:#e8ecf7;
+    padding:82px 0 72px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
+    mask-image:radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
+    pointer-events:none;
+  }
+  .hero .wrap{ position:relative; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#9fb0e8;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    padding:7px 14px; border-radius:999px;
+  }
+  .eyebrow i{
+    width:7px; height:7px; border-radius:50%;
+    background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.2);
+  }
+
+  .hero h1{
+    font-size:clamp(2.3rem, 6vw, 3.9rem);
+    line-height:1.06; margin:22px 0 0; font-weight:700; color:#fff;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, #8ab4ff 0%, #5eead4 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero p.lead{
+    margin:20px 0 0; max-width:640px;
+    font-size:1.04rem; color:#c2ccdf;
+  }
+  .stats{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:14px; margin-top:46px;
+  }
+  .stat{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:14px; padding:16px 20px;
+  }
+  .stat b{
+    display:block; font-family:'Space Grotesk', sans-serif;
+    font-size:1.3rem; font-weight:700; color:#fff; line-height:1.2;
+  }
+  .stat small{ font-size:.78rem; color:#9aa8c6; letter-spacing:.02em; }
+
+  /* ---------- TOY FIELD ---------- */
+  .toys{ padding:66px 0 80px; }
+  .section-head{ margin-bottom:30px; }
+  .kicker{
+    font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent);
+  }
+  .section-head h2{
+    font-size:clamp(1.55rem, 3.2vw, 2.05rem);
+    margin:10px 0 0; font-weight:700;
+  }
+  .section-head p{ margin:12px 0 0; color:var(--muted); max-width:640px; }
+
+  .toy-field{
+    position:relative;
+    display:flex; flex-direction:column; gap:24px;
+    padding:24px;
+    border:1px solid var(--line);
+    border-radius:24px;
+    background-color:#eef2fa;
+    background-image:radial-gradient(rgba(79,70,229,.16) 1.2px, transparent 1.3px);
+    background-size:24px 24px;
+  }
+  .toy-field.is-wide{ display:block; }
+  .toy-field.is-wide .toy-card{
+    position:absolute;
+    width:var(--card-w, 330px);
+  }
+
+  .toy-card{
+    position:relative;
+    display:flex; flex-direction:column;
+    width:100%;
+    min-width:0;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:22px;
+    box-shadow:0 8px 26px -20px rgba(15,23,42,.45);
+  }
+  .toy-head{
+    display:flex; align-items:baseline; gap:9px;
+    margin-bottom:7px;
+  }
+  .toy-index{
+    flex:0 0 auto;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:.7rem; font-weight:700; letter-spacing:.04em;
+    color:var(--accent);
+  }
+  .toy-card h3{ margin:0; font-size:1.02rem; line-height:1.3; font-weight:700; }
+  .toy-desc{ margin:0; color:var(--muted); font-size:.86rem; line-height:1.5; }
+  .toy-status{
+    margin:10px 0 0;
+    min-height:2.9em;
+    font-size:.75rem; line-height:1.45;
+    color:#66728e;
+  }
+  .toy-status:empty{ color:transparent; }
+
+  .toy-stage{
+    position:relative;
+    margin-top:14px;
+    min-height:118px;
+    display:flex; align-items:center; justify-content:center;
+    gap:10px; flex-wrap:wrap;
+    padding:14px;
+    overflow:hidden;
+    background:linear-gradient(180deg, #fafbff 0%, #f1f5fc 100%);
+    border:1px solid #e7ecf6;
+    border-radius:14px;
+  }
+
+  .toy-btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    min-width:44px; min-height:44px;
+    padding:9px 17px;
+    border:0; border-radius:11px;
+    background:linear-gradient(135deg, var(--accent), #6d5efc);
+    color:#fff; font-size:.86rem; font-weight:600;
+    cursor:pointer;
+    box-shadow:0 8px 20px -12px rgba(79,70,229,.85);
+    transition:transform .15s, box-shadow .15s, background .15s, color .15s;
+  }
+  .toy-btn:hover{ transform:translateY(-1px); box-shadow:0 12px 24px -12px rgba(79,70,229,.95); }
+  .toy-btn:active{ transform:translateY(0); }
+  .toy-btn.secondary{
+    color:#33405c;
+    background:#fff;
+    border:1px solid #dbe2ee;
+    box-shadow:0 1px 2px rgba(16,24,40,.05);
+  }
+  .toy-btn.secondary:hover{ background:#f7f9fe; box-shadow:0 6px 16px -12px rgba(15,23,42,.35); }
+  .toy-btn:focus-visible,
+  .sound-toggle:focus-visible,
+  .cookie-btn:focus-visible{
+    outline:3px solid #8ab4ff; outline-offset:2px;
+  }
+
+  .toy-stage.flash{
+    box-shadow:inset 0 0 0 3px rgba(79,70,229,.35);
+    background:linear-gradient(180deg, #f0f3ff 0%, #e8edff 100%);
+  }
+
+  /* 1. confetti */
+  .confetti-bit{
+    position:absolute; left:0; top:0;
+    width:7px; height:11px;
+    border-radius:2px;
+    pointer-events:none;
+    will-change:transform, opacity;
+  }
+
+  /* 2 & 7. pointer toys */
+  .pointer-stage{
+    padding:0;
+    background:
+      radial-gradient(circle at 50% 50%, rgba(79,70,229,.07), transparent 62%),
+      linear-gradient(180deg, #fafbff 0%, #f1f5fc 100%);
+    cursor:crosshair;
+  }
+  .pointer-stage.is-off{ cursor:default; }
+  .pointer-note{
+    display:none;
+    position:absolute; inset:0;
+    align-items:center; justify-content:center;
+    padding:16px;
+    text-align:center;
+    font-size:.78rem; color:var(--muted);
+  }
+  .pointer-stage.is-off .pointer-note{ display:flex; }
+  .pointer-stage.is-off .follow-ring{ display:none; }
+  .trail-dot{
+    position:absolute; left:0; top:0;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #a8c2ff, var(--accent));
+    pointer-events:none;
+    will-change:transform, opacity;
+  }
+  .follow-ring{
+    position:absolute; left:0; top:0;
+    width:42px; height:42px;
+    margin:-21px 0 0 -21px;
+    border:2px solid rgba(79,70,229,.62);
+    border-radius:50%;
+    background:rgba(79,70,229,.06);
+    box-shadow:0 0 0 6px rgba(79,70,229,.07), inset 0 0 0 5px rgba(255,255,255,.35);
+    pointer-events:none;
+    will-change:transform;
+    opacity:0;
+    transition:opacity .12s linear;
+  }
+  .pointer-stage.is-active .follow-ring{ opacity:1; }
+
+  /* 3. do not click */
+  .do-not-stage{ min-height:132px; }
+  .do-not-btn{
+    text-transform:uppercase;
+    letter-spacing:.03em;
+    background:linear-gradient(135deg, #e11d48, #f97316);
+    box-shadow:0 8px 20px -12px rgba(225,29,72,.8);
+  }
+  .do-not-btn.is-wobbling{ animation:do-not-wobble .46s ease; }
+  .do-not-btn.is-wobbling:hover{ transform:none; }
+  @keyframes do-not-wobble{
+    0%{ transform:rotate(0deg) scale(1); }
+    18%{ transform:rotate(-5deg) scale(1.03); }
+    36%{ transform:rotate(4deg) scale(.98); }
+    54%{ transform:rotate(-3deg) scale(1.02); }
+    72%{ transform:rotate(2deg) scale(.99); }
+    100%{ transform:rotate(0deg) scale(1); }
+  }
+
+  /* 4. wobble links */
+  .wobble-stage{
+    flex-direction:column; align-items:flex-start; justify-content:center;
+    gap:2px; padding:10px 18px;
+  }
+  .wobble-link{
+    display:inline-flex; align-items:center;
+    min-height:44px;
+    font-size:.9rem; font-weight:600;
+    color:#33405c; text-decoration:none;
+    border-bottom:2px dotted #b8c4e0;
+    transition:color .16s, border-color .16s;
+  }
+  .wobble-link:hover,
+  .wobble-link:focus-visible{
+    color:var(--accent);
+    border-bottom-color:rgba(79,70,229,.55);
+    animation:wobble-link .48s ease;
+  }
+  .wobble-link:focus-visible{ outline:2px solid #8ab4ff; outline-offset:3px; border-radius:4px; }
+  @keyframes wobble-link{
+    0%{ transform:translateX(0) rotate(0deg); }
+    22%{ transform:translateX(4px) rotate(1.2deg); }
+    44%{ transform:translateX(-3px) rotate(-1deg); }
+    66%{ transform:translateX(2px) rotate(.6deg); }
+    100%{ transform:translateX(0) rotate(0deg); }
+  }
+
+  /* 5. click counter */
+  .counter-stage{ flex-direction:column; gap:10px; min-height:154px; }
+  .counter-display{ display:flex; align-items:baseline; justify-content:center; gap:8px; }
+  .counter-value{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:2.7rem; font-weight:700; line-height:1;
+    color:var(--accent);
+  }
+  .counter-unit{ font-size:.76rem; color:var(--muted); }
+  .counter-actions{ display:flex; gap:8px; width:100%; }
+  .counter-add{ flex:1; font-size:.98rem; }
+  .counter-reset{ flex:0 0 auto; }
+
+  /* 6. dictionary */
+  .dict-stage{
+    align-items:stretch; justify-content:flex-start;
+    flex-direction:column; gap:9px;
+  }
+  .dict-entry{ width:100%; }
+  .dict-head{
+    display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 9px;
+    min-height:28px;
+  }
+  .dict-word{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.1rem; font-weight:700;
+    cursor:pointer; user-select:none;
+    border-bottom:1px dashed rgba(79,70,229,.4);
+  }
+  .dict-pron{ font-size:.75rem; color:var(--muted); }
+  .dict-pos{ font-size:.7rem; font-style:italic; color:var(--accent); }
+  .dict-stamp{
+    margin-left:auto;
+    visibility:hidden; opacity:0;
+    border:2px solid #15803d; border-radius:5px;
+    color:#15803d; background:#f0fdf4;
+    padding:1px 6px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:.58rem; font-weight:700; letter-spacing:.09em; text-transform:uppercase;
+    transform:rotate(-6deg);
+    transition:opacity .18s;
+  }
+  .dict-entry.is-revealed .dict-stamp{ visibility:visible; opacity:1; }
+  .dict-def{
+    margin:7px 0 0;
+    font-size:.8rem; line-height:1.45; color:#33405c;
+  }
+  .dict-def b{ color:var(--accent); }
+  .dict-def-2{
+    visibility:hidden; opacity:0;
+    transition:opacity .18s;
+  }
+  .dict-entry.is-revealed .dict-def-2{ visibility:visible; opacity:1; }
+  .dict-example{
+    margin:6px 0 0;
+    font-size:.78rem; font-style:italic; color:var(--muted);
+  }
+  .dict-reveal{ align-self:flex-start; }
+
+  /* 8. ripple */
+  .ripple-stage{ min-height:144px; cursor:crosshair; user-select:none; }
+  .ripple-stage .toy-btn{ position:relative; z-index:1; }
+  .ripple-ring{
+    position:absolute; left:0; top:0;
+    width:18px; height:18px;
+    margin:-9px 0 0 -9px;
+    border:2px solid rgba(79,70,229,.55);
+    border-radius:50%;
+    pointer-events:none;
+    will-change:transform, opacity;
+  }
+
+  /* 9. runaway */
+  .runaway-stage{ min-height:142px; cursor:default; }
+  .runaway-btn{
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%, -50%);
+    white-space:nowrap;
+    transition:left .16s ease-out, top .16s ease-out, transform .16s, background .16s;
+  }
+  .runaway-btn.is-caught{ background:linear-gradient(135deg, #15803d, #22c55e); }
+  .motion-note{
+    display:none;
+    position:absolute; left:10px; top:8px;
+    font-size:.68rem; color:var(--muted);
+  }
+
+  /* 10. sound */
+  .sound-stage{ min-height:116px; }
+  .sound-toggle{
+    display:inline-flex; align-items:center; gap:11px;
+    min-height:52px;
+    padding:9px 18px 9px 10px;
+    border:1px solid #dbe2ee;
+    border-radius:999px;
+    background:#fff;
+    color:#33405c;
+    font-size:.86rem; font-weight:600;
+    cursor:pointer;
+    box-shadow:0 1px 2px rgba(16,24,40,.05);
+    transition:background .18s, border-color .18s, color .18s;
+  }
+  .sound-icon{
+    display:inline-grid; place-items:center;
+    width:32px; height:32px;
+    border-radius:50%;
+    background:#f1f4fa; color:#7b88a8;
+    font-size:.92rem;
+    transition:background .18s, color .18s;
+  }
+  .sound-toggle:hover{ background:#f8faff; border-color:#cbd5ea; }
+  .sound-toggle[aria-pressed="true"]{
+    background:var(--accent-soft);
+    border-color:#c7d2fe;
+    color:var(--accent);
+  }
+  .sound-toggle[aria-pressed="true"] .sound-icon{
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:#fff;
+  }
+
+  /* 11. cookie */
+  .cookie-stage{ min-height:150px; }
+  .cookie-btn{
+    display:grid; place-items:center;
+    width:114px; height:114px;
+    padding:0; border:0; border-radius:50%;
+    background:transparent;
+    cursor:pointer;
+  }
+  .cookie-art{
+    display:block;
+    width:94px; height:94px;
+    filter:drop-shadow(0 9px 10px rgba(120,70,20,.18));
+    transform-origin:50% 60%;
+  }
+  .cookie-bite-mask{
+    opacity:0;
+    transition:opacity .08s linear;
+  }
+  .cookie-btn.is-biting .cookie-bite-mask{ opacity:1; }
+  .cookie-btn.is-biting .cookie-art{
+    animation:cookie-squash .32s cubic-bezier(.22,.61,.36,1);
+  }
+  @keyframes cookie-squash{
+    0%{ transform:scale(1) rotate(0deg); }
+    26%{ transform:scale(.88,.78) rotate(-7deg); }
+    58%{ transform:scale(1.04,.98) rotate(3deg); }
+    100%{ transform:scale(1) rotate(0deg); }
+  }
+  .crumb{
+    position:absolute; left:0; top:0;
+    width:6px; height:6px;
+    border-radius:2px;
+    background:#c98a4a;
+    pointer-events:none;
+    will-change:transform, opacity;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:34px 0 44px; text-align:center;
+    color:var(--muted); font-size:.86rem;
+  }
+  footer .wrap{ display:flex; flex-direction:column; gap:6px; }
+
+  /* ---------- REVEAL ---------- */
+  .js [data-reveal]{
+    opacity:0; transform:translateY(16px);
+    transition:opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .js [data-reveal].in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .js [data-reveal]{ opacity:1; transform:none; transition:none; }
+    .toy-btn,
+    .wobble-link,
+    .sound-toggle,
+    .runaway-btn,
+    .dict-def-2,
+    .dict-stamp{ transition:none; }
+    .toy-btn:hover{ transform:none; }
+    .toy-btn:active{ transform:none; }
+    .wobble-link:hover,
+    .wobble-link:focus-visible{ animation:none; }
+    .do-not-btn.is-wobbling{ animation:none; }
+    .cookie-btn.is-biting .cookie-art{ animation:none; filter:drop-shadow(0 0 0 rgba(0,0,0,0)) brightness(1.08); }
+    .runaway-btn{ transition:none; }
+    .runaway-note{ display:block; }
+    .nav-more-caret{ transition:none; }
+    .follow-ring{ transition:none; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .stats{ grid-template-columns:repeat(3, 1fr); }
+  }
+  @media (max-width: 720px){
+    .hero{ padding:58px 0 52px; }
+    .toys{ padding:52px 0 60px; }
+    .toy-field{ padding:16px; gap:18px; border-radius:18px; }
+    .toy-card{ padding:20px; }
+    .toys .wrap{ padding:0 18px; }
+    .stat{ padding:13px 14px; }
+    .stat b{ font-size:1.05rem; }
+    .stat small{ font-size:.71rem; }
+  }
+  @media (max-width: 420px){
+    .toy-field{ padding:12px; }
+    .toy-card{ padding:18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Leo's homepage">
+      <span aria-hidden="true">LM</span>
+    </a>
+
+    <details class="nav-more">
+      <summary class="nav-more-toggle" aria-controls="more-menu">
+        More <span class="nav-more-caret" aria-hidden="true">▾</span>
+      </summary>
+      <nav class="nav-more-menu" id="more-menu" aria-label="More pages">
+        <a href="index.html">Home</a>
+        <a href="click-toys.html" aria-current="page">Click Toys</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> Playground · Small interactive things</div>
+    <h1>Things that go <em>click.</em></h1>
+    <p class="lead">
+      A drawer of tiny click toys. No goal, no score, no point — poke around, then head back.
+    </p>
+    <div class="stats">
+      <div class="stat"><b>11 toys</b><small>No goal</small></div>
+      <div class="stat"><b>0 scores</b><small>No points</small></div>
+      <div class="stat"><b>0 autoplay</b><small>Always your move</small></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="toys" aria-labelledby="toys-title">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Toy field</div>
+        <h2 id="toys-title">Eleven small distractions</h2>
+        <p>
+          Every card is dropped somewhere new on each visit. Poke at them in any order — there
+          is nothing to win and nothing to lose.
+        </p>
+      </div>
+
+      <div class="toy-field" id="toy-field">
+
+        <!-- 1 -->
+        <article class="toy-card" data-toy="confetti" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">01</span>
+            <h3>Confetti click</h3>
+          </div>
+          <p class="toy-desc">Press the button for a small burst of confetti.</p>
+          <div class="toy-stage confetti-stage" id="confetti-stage">
+            <button class="toy-btn" id="confetti-btn" type="button" data-sfx>Throw confetti</button>
+          </div>
+          <p class="toy-status" id="confetti-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 2 -->
+        <article class="toy-card" data-toy="trail" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">02</span>
+            <h3>Cursor trail</h3>
+          </div>
+          <p class="toy-desc">Move a mouse or pen across the stage and leave a short trail.</p>
+          <div class="toy-stage pointer-stage" id="trail-stage">
+            <span class="pointer-note" id="trail-note">Needs a mouse or pen.</span>
+          </div>
+          <p class="toy-status" id="trail-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 3 -->
+        <article class="toy-card" data-toy="do-not" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">03</span>
+            <h3>Do-not-click button</h3>
+          </div>
+          <p class="toy-desc">It says not to. It has no authority.</p>
+          <div class="toy-stage do-not-stage" id="do-not-stage">
+            <button class="toy-btn do-not-btn" id="do-not-btn" type="button" data-sfx>DO NOT CLICK</button>
+            <button class="toy-btn secondary" id="do-not-reset" type="button" data-sfx>Reset</button>
+          </div>
+          <p class="toy-status" id="do-not-status" role="status" aria-live="polite" aria-atomic="true">Warnings ignored: 0.</p>
+        </article>
+
+        <!-- 4 -->
+        <article class="toy-card" data-toy="wobble" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">04</span>
+            <h3>Wobble links</h3>
+          </div>
+          <p class="toy-desc">Real links to the homepage — they just jiggle when hovered or focused.</p>
+          <div class="toy-stage wobble-stage">
+            <a class="wobble-link" href="index.html#about">About</a>
+            <a class="wobble-link" href="index.html#experience">Experience</a>
+            <a class="wobble-link" href="index.html#publications">Publications</a>
+          </div>
+          <p class="toy-status" id="wobble-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 5 -->
+        <article class="toy-card" data-toy="counter" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">05</span>
+            <h3>Click counter</h3>
+          </div>
+          <p class="toy-desc">A big count and a big “+1”. It remembers in this browser.</p>
+          <div class="toy-stage counter-stage">
+            <div class="counter-display">
+              <output class="counter-value" id="counter-value" aria-live="polite" aria-atomic="true">0</output>
+              <span class="counter-unit">clicks</span>
+            </div>
+            <div class="counter-actions">
+              <button class="toy-btn counter-add" id="counter-add" type="button" data-sfx>+1</button>
+              <button class="toy-btn secondary counter-reset" id="counter-reset" type="button" data-sfx>Reset</button>
+            </div>
+          </div>
+          <p class="toy-status" id="counter-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 6 -->
+        <article class="toy-card" data-toy="definition" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">06</span>
+            <h3>Fake double-click definition</h3>
+          </div>
+          <p class="toy-desc">A dictionary entry that takes itself far too seriously.</p>
+          <div class="toy-stage dict-stage">
+            <div class="dict-entry" id="dict-entry">
+              <div class="dict-head">
+                <span class="dict-word" id="dict-word" title="Double-click me">double-click</span>
+                <span class="dict-pron">/ˌdʌb.əl ˈklɪk/</span>
+                <span class="dict-pos">noun</span>
+                <span class="dict-stamp" id="dict-stamp" aria-hidden="true">verified</span>
+              </div>
+              <p class="dict-def"><b>1.</b> The act of pressing a mouse button twice, usually with increasing conviction.</p>
+              <p class="dict-def dict-def-2" id="dict-second" aria-hidden="true"><b>2.</b> One click, repeated for emotional support.</p>
+              <p class="dict-example">“I double-clicked the link. Once.”</p>
+            </div>
+            <button class="toy-btn secondary dict-reveal" id="dict-reveal" type="button" aria-controls="dict-second" aria-expanded="false" data-sfx>Reveal second definition</button>
+          </div>
+          <p class="toy-status" id="dict-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 7 -->
+        <article class="toy-card" data-toy="follower" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">07</span>
+            <h3>Cursor follower</h3>
+          </div>
+          <p class="toy-desc">A soft ring follows the pointer with a little lag. Press to make it react.</p>
+          <div class="toy-stage pointer-stage" id="follower-stage">
+            <span class="follow-ring" id="follow-ring" aria-hidden="true"></span>
+            <span class="pointer-note" id="follower-note">Needs a mouse or pen.</span>
+          </div>
+          <p class="toy-status" id="follower-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 8 -->
+        <article class="toy-card" data-toy="ripple" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">08</span>
+            <h3>Click ripple</h3>
+          </div>
+          <p class="toy-desc">Click anywhere in the pad, or use the two keyboard-friendly buttons.</p>
+          <div class="toy-stage ripple-stage" id="ripple-stage">
+            <button class="toy-btn secondary" type="button" data-sfx>Ripple A</button>
+            <button class="toy-btn secondary" type="button" data-sfx>Ripple B</button>
+          </div>
+          <p class="toy-status" id="ripple-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 9 -->
+        <article class="toy-card" data-toy="runaway" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">09</span>
+            <h3>Runaway “Click me” button</h3>
+          </div>
+          <p class="toy-desc">It dodges three times, then gives up. Keyboard focus stops the chase.</p>
+          <div class="toy-stage runaway-stage" id="runaway-stage">
+            <span class="motion-note runaway-note">Still mode — reduced motion.</span>
+            <button class="toy-btn runaway-btn" id="runaway-btn" type="button" data-sfx>Click me</button>
+          </div>
+          <p class="toy-status" id="runaway-status" role="status" aria-live="polite" aria-atomic="true"></p>
+        </article>
+
+        <!-- 10 -->
+        <article class="toy-card" data-toy="sound" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">10</span>
+            <h3>Click sound toggle</h3>
+          </div>
+          <p class="toy-desc">Off on every load. Switch it on for a soft, synthesised click on toy buttons.</p>
+          <div class="toy-stage sound-stage">
+            <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false">
+              <span class="sound-icon" aria-hidden="true">♪</span>
+              <span id="sound-label">Click sounds: off</span>
+            </button>
+          </div>
+          <p class="toy-status" id="sound-status" role="status" aria-live="polite" aria-atomic="true">Quiet by default. No audio plays on load.</p>
+        </article>
+
+        <!-- 11 -->
+        <article class="toy-card" data-toy="cookie" data-reveal>
+          <div class="toy-head">
+            <span class="toy-index" aria-hidden="true">11</span>
+            <h3>Cookie clicker (no score)</h3>
+          </div>
+          <p class="toy-desc">Take a bite. It quietly restocks. There is no economy here.</p>
+          <div class="toy-stage cookie-stage" id="cookie-stage">
+            <button class="cookie-btn" id="cookie-btn" type="button" data-sfx aria-label="Take a bite of the cookie">
+              <svg class="cookie-art" viewBox="0 0 96 96" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="cookie-grad" cx="34%" cy="28%" r="78%">
+                    <stop offset="0%" stop-color="#e9b877"/>
+                    <stop offset="58%" stop-color="#d79a58"/>
+                    <stop offset="100%" stop-color="#bf7f42"/>
+                  </radialGradient>
+                  <mask id="cookie-mask" maskUnits="userSpaceOnUse" x="0" y="0" width="96" height="96">
+                    <circle cx="48" cy="48" r="44" fill="#fff"/>
+                    <g class="cookie-bite-mask">
+                      <circle cx="80" cy="18" r="18" fill="#000"/>
+                      <circle cx="66" cy="10" r="9" fill="#000"/>
+                    </g>
+                  </mask>
+                </defs>
+                <g mask="url(#cookie-mask)">
+                  <circle cx="48" cy="48" r="44" fill="url(#cookie-grad)"/>
+                  <circle cx="31" cy="33" r="6.2" fill="#70431f"/>
+                  <circle cx="59" cy="57" r="5.2" fill="#70431f"/>
+                  <circle cx="39" cy="68" r="4.2" fill="#70431f"/>
+                  <circle cx="64" cy="31" r="3.4" fill="#70431f"/>
+                  <circle cx="25" cy="55" r="3.3" fill="#70431f"/>
+                  <circle cx="50" cy="43" r="2.6" fill="#70431f"/>
+                  <path d="M27 29c5-8 13-13 22-14" fill="none" stroke="rgba(255,255,255,.32)" stroke-width="4" stroke-linecap="round"/>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <p class="toy-status" id="cookie-status" role="status" aria-live="polite" aria-atomic="true">No score. No crumbs left behind.</p>
+        </article>
+
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Lai Ming Long, Leo</div>
+    <div>Data Science &amp; Mathematics · HKUST</div>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+
+  const byId = (id) => document.getElementById(id);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- "More" dropdown ---------- */
+  const navMore = document.querySelector('.nav-more');
+  if (navMore) {
+    const navMoreToggle = navMore.querySelector('summary');
+    document.addEventListener('click', (event) => {
+      if (navMore.open && !navMore.contains(event.target)) navMore.open = false;
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMore.open) {
+        navMore.open = false;
+        navMoreToggle.focus();
+      }
+    });
+  }
+
+  /* ---------- Reveal on scroll ---------- */
+  const revealEls = $$('[data-reveal]');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    revealEls.forEach((el, i) => {
+      el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+
+  /* ---------- Shared helpers ---------- */
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  const statusTimers = new WeakMap();
+
+  function announce(el, text) {
+    if (!el) return;
+    clearTimeout(statusTimers.get(el));
+    if (el.textContent === text) {
+      el.textContent = '';
+      statusTimers.set(el, setTimeout(() => { el.textContent = text; }, 30));
+    } else {
+      el.textContent = text;
+    }
+  }
+
+  function rand(min, max) { return min + Math.random() * (max - min); }
+  function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+  function flashStage(stage) {
+    if (!stage) return;
+    stage.classList.remove('flash');
+    void stage.offsetWidth;
+    stage.classList.add('flash');
+    setTimeout(() => stage.classList.remove('flash'), 220);
+  }
+
+  /* ---------- One shared animation loop ---------- */
+  const Ticker = (() => {
+    const tasks = new Set();
+    let rafId = 0;
+    let lastTime = 0;
+    function frame(now) {
+      rafId = 0;
+      const dt = Math.min(0.05, lastTime ? (now - lastTime) / 1000 : 0.016);
+      lastTime = now;
+      if (!document.hidden) {
+        for (const task of Array.from(tasks)) {
+          try { task(dt, now); } catch (error) { console.error(error); }
+        }
+      }
+      if (tasks.size) rafId = requestAnimationFrame(frame);
+    }
+    return {
+      add(task) {
+        if (tasks.has(task)) return;
+        tasks.add(task);
+        if (!rafId) {
+          lastTime = 0;
+          rafId = requestAnimationFrame(frame);
+        }
+      },
+      remove(task) {
+        tasks.delete(task);
+        if (!tasks.size && rafId) {
+          cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      }
+    };
+  })();
+
+  /* A small queue of transient elements driven by the shared ticker. */
+  function makeFxQueue(cap) {
+    const items = [];
+    let task = null;
+    function tick(dt, now) {
+      for (let i = items.length - 1; i >= 0; i--) {
+        let finished = false;
+        try { finished = items[i].step(dt, now); } catch (error) { finished = true; console.error(error); }
+        if (finished) {
+          items[i].el.remove();
+          items.splice(i, 1);
+        }
+      }
+      if (!items.length) {
+        Ticker.remove(tick);
+        task = null;
+      }
+    }
+    return {
+      add(el, step) {
+        items.push({ el, step });
+        while (items.length > cap) {
+          const old = items.shift();
+          old.el.remove();
+        }
+        if (!task) {
+          task = tick;
+          Ticker.add(task);
+        }
+      },
+      clear() {
+        items.forEach((item) => item.el.remove());
+        items.length = 0;
+        if (task) {
+          Ticker.remove(task);
+          task = null;
+        }
+      }
+    };
+  }
+
+  /* ---------- Random toy-field layout ---------- */
+  (function layoutToys() {
+    const field = byId('toy-field');
+    if (!field) return;
+    let cards = $$('.toy-card', field);
+    if (!cards.length) return;
+
+    const GAP = 24;
+    const WIDE_MIN = 700;
+    const anchors = new Map();
+    const lastHeights = new WeakMap();
+    let order = cards.slice();
+    let queued = false;
+    let deferred = false;
+
+    function shuffle(list) {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [list[i], list[j]] = [list[j], list[i]];
+      }
+      return list;
+    }
+
+    cards.forEach((card) => {
+      anchors.set(card, {
+        x: Math.random(),
+        y: Math.random(),
+        offset: Math.random() * 2 - 1
+      });
+      lastHeights.set(card, card.getBoundingClientRect().height);
+    });
+
+    /* Put the cards in shuffled DOM order before the first layout. */
+    shuffle(order).forEach((card) => field.appendChild(card));
+
+    function overlap(x, y, w, h, ox, oy, ow, oh) {
+      return x < ox + ow + GAP &&
+             x + w + GAP > ox &&
+             y < oy + oh + GAP &&
+             y + h + GAP > oy;
+    }
+
+    function layout() {
+      const style = getComputedStyle(field);
+      const padL = parseFloat(style.paddingLeft) || 0;
+      const padR = parseFloat(style.paddingRight) || 0;
+      const padT = parseFloat(style.paddingTop) || 0;
+      const padB = parseFloat(style.paddingBottom) || 0;
+      const innerW = field.clientWidth - padL - padR;
+      const active = document.activeElement;
+      const focusedCard = active && active.closest ? active.closest('.toy-card') : null;
+
+      if (innerW < WIDE_MIN) {
+        field.classList.remove('is-wide');
+        field.style.height = '';
+        field.style.removeProperty('--card-w');
+        cards.forEach((card) => {
+          const a = anchors.get(card);
+          card.style.top = '';
+          card.style.left = Math.round(a.offset * 10) + 'px';
+          lastHeights.set(card, card.getBoundingClientRect().height);
+        });
+        return;
+      }
+
+      field.classList.add('is-wide');
+      let cols = innerW >= 900 ? 3 : 2;
+      let cardW = Math.min(360, Math.floor((innerW - GAP * (cols - 1)) / cols));
+      if (cols === 3 && cardW < 290) {
+        cols = 2;
+        cardW = Math.min(360, Math.floor((innerW - GAP) / 2));
+      }
+      field.style.setProperty('--card-w', cardW + 'px');
+
+      const heights = new Map();
+      cards.forEach((card) => heights.set(card, card.getBoundingClientRect().height));
+
+      const placed = [];
+      order.forEach((card) => {
+        const h = heights.get(card);
+        const a = anchors.get(card);
+        const x = Math.round(a.x * Math.max(0, innerW - cardW));
+        let y = Math.round(a.y * 64);
+
+        /* Let the card fall until it clears every neighbour. */
+        let moved = true;
+        let guard = 0;
+        while (moved && guard++ < cards.length + 3) {
+          moved = false;
+          for (const other of placed) {
+            if (overlap(x, y, cardW, h, other.x, other.y, cardW, other.h)) {
+              const next = other.y + other.h + GAP;
+              if (next > y) {
+                y = next;
+                moved = true;
+              }
+            }
+          }
+        }
+        placed.push({ card, x, y, h });
+      });
+
+      const sorted = placed.slice().sort((a, b) => (a.y - b.y) || (a.x - b.x));
+      let maxBottom = 0;
+      sorted.forEach((item) => {
+        item.card.style.left = (padL + item.x) + 'px';
+        item.card.style.top = (padT + item.y) + 'px';
+        maxBottom = Math.max(maxBottom, item.y + item.h);
+      });
+      field.style.height = Math.ceil(padT + maxBottom + padB) + 'px';
+
+      /* DOM order follows visual reading order, so tab order matches. */
+      sorted.forEach((item) => field.appendChild(item.card));
+
+      if (focusedCard && focusedCard.isConnected && document.activeElement !== focusedCard) {
+        try { focusedCard.focus({ preventScroll: true }); } catch (error) { /* older browsers */ }
+      }
+      cards.forEach((card) => lastHeights.set(card, heights.get(card)));
+    }
+
+    function scheduleLayout() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        layout();
+      });
+    }
+
+    function cardHeightsChanged() {
+      const active = document.activeElement;
+      if (active && active.closest && active.closest('.toy-card')) {
+        deferred = true;
+        return;
+      }
+      scheduleLayout();
+    }
+
+    if ('ResizeObserver' in window) {
+      const ro = new ResizeObserver((entries) => {
+        let changed = false;
+        entries.forEach((entry) => {
+          const h = entry.borderBoxSize && entry.borderBoxSize[0]
+            ? entry.borderBoxSize[0].blockSize
+            : entry.target.getBoundingClientRect().height;
+          const previous = lastHeights.get(entry.target);
+          if (previous !== undefined && Math.abs(previous - h) > 1) changed = true;
+          lastHeights.set(entry.target, h);
+        });
+        if (changed) cardHeightsChanged();
+      });
+      cards.forEach((card) => ro.observe(card));
+    }
+
+    document.addEventListener('focusout', () => {
+      if (!deferred) return;
+      setTimeout(() => {
+        const active = document.activeElement;
+        if (!active || !active.closest || !active.closest('.toy-card')) {
+          deferred = false;
+          scheduleLayout();
+        }
+      }, 0);
+    });
+
+    window.addEventListener('resize', scheduleLayout, { passive: true });
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(scheduleLayout).catch(() => {});
+    }
+    scheduleLayout();
+  })();
+
+  /* ---------- Shared toy state ---------- */
+  const confettiFx = makeFxQueue(30);
+  const trailFx = makeFxQueue(24);
+  const rippleFx = makeFxQueue(8);
+  const crumbFx = makeFxQueue(18);
+
+  /* ---------- 1. Confetti click ---------- */
+  (function confettiToy() {
+    const stage = byId('confetti-stage');
+    const button = byId('confetti-btn');
+    const status = byId('confetti-status');
+    if (!stage || !button) return;
+    const colors = ['#4f46e5', '#0ea5e9', '#5eead4', '#f59e0b', '#f472b6', '#8ab4ff'];
+    let lastThrow = 0;
+
+    button.addEventListener('click', (event) => {
+      const now = performance.now();
+      if (now - lastThrow < 180) return;
+      lastThrow = now;
+
+      if (reducedMotion.matches) {
+        flashStage(stage);
+        announce(status, 'Pop — reduced-motion version.');
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      const buttonRect = button.getBoundingClientRect();
+      let clickX, clickY;
+      if (event.detail === 0) {
+        clickX = buttonRect.left + buttonRect.width / 2 - stageRect.left;
+        clickY = buttonRect.top + buttonRect.height / 2 - stageRect.top;
+      } else {
+        clickX = event.clientX - stageRect.left;
+        clickY = event.clientY - stageRect.top;
+      }
+
+      const count = 24 + Math.floor(Math.random() * 7);
+      for (let i = 0; i < count; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti-bit';
+        bit.setAttribute('aria-hidden', 'true');
+        bit.style.background = pick(colors);
+        bit.style.width = rand(5, 9).toFixed(1) + 'px';
+        bit.style.height = rand(7, 14).toFixed(1) + 'px';
+        stage.appendChild(bit);
+
+        const angle = rand(-Math.PI, 0);
+        const speed = rand(90, 320);
+        const state = {
+          x: clickX + rand(-4, 4),
+          y: clickY + rand(-4, 4),
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 30,
+          rot: rand(0, 360),
+          vr: rand(-420, 420),
+          age: 0,
+          life: rand(0.7, 1)
+        };
+        bit.style.transform =
+          'translate3d(' + state.x.toFixed(1) + 'px,' + state.y.toFixed(1) + 'px,0) rotate(' + state.rot.toFixed(1) + 'deg)';
+        bit.style.opacity = '1';
+        confettiFx.add(bit, (dt) => {
+          state.age += dt;
+          if (state.age >= state.life) return true;
+          state.vy += 560 * dt;
+          state.vx *= Math.pow(0.985, dt * 60);
+          state.x += state.vx * dt;
+          state.y += state.vy * dt;
+          state.rot += state.vr * dt;
+          const progress = state.age / state.life;
+          bit.style.opacity = String(Math.max(0, 1 - progress));
+          bit.style.transform =
+            'translate3d(' + state.x.toFixed(1) + 'px,' + state.y.toFixed(1) + 'px,0) ' +
+            'rotate(' + state.rot.toFixed(1) + 'deg)';
+          return false;
+        });
+      }
+      announce(status, 'Pop. ' + count + ' pieces of nothing.');
+    });
+  })();
+
+  /* ---------- 2. Cursor trail ---------- */
+  (function trailToy() {
+    const stage = byId('trail-stage');
+    const note = byId('trail-note');
+    if (!stage) return;
+    let lastDot = 0;
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      const now = performance.now();
+      if (now - lastDot < 12) return;
+      lastDot = now;
+
+      const rect = stage.getBoundingClientRect();
+      const dot = document.createElement('span');
+      dot.className = 'trail-dot';
+      dot.setAttribute('aria-hidden', 'true');
+      const x = event.clientX - rect.left;
+      const y = event.clientY - rect.top;
+      dot.style.opacity = '1';
+      dot.style.transform = 'translate3d(' + (x - 4).toFixed(1) + 'px,' + (y - 4).toFixed(1) + 'px,0) scale(1)';
+      stage.appendChild(dot);
+
+      const state = { age: 0, life: 0.46, x, y };
+      trailFx.add(dot, (dt) => {
+        state.age += dt;
+        if (state.age >= state.life) return true;
+        const p = state.age / state.life;
+        const scale = 1 - p * 0.7;
+        dot.style.opacity = String(Math.max(0, 1 - p));
+        dot.style.transform =
+          'translate3d(' + (state.x - 4).toFixed(1) + 'px,' + (state.y - 4).toFixed(1) + 'px,0) scale(' + scale.toFixed(2) + ')';
+        return false;
+      });
+    });
+
+    stage._syncPointer = () => {
+      const off = !finePointer.matches || reducedMotion.matches;
+      stage.classList.toggle('is-off', off);
+      if (note) note.textContent = reducedMotion.matches ? 'Paused: reduced motion is on.' : 'Needs a mouse or pen.';
+    };
+  })();
+
+  /* ---------- 3. Do-not-click button ---------- */
+  (function doNotToy() {
+    const stage = byId('do-not-stage');
+    const button = byId('do-not-btn');
+    const reset = byId('do-not-reset');
+    const status = byId('do-not-status');
+    if (!stage || !button) return;
+    const messages = [
+      'Warning ignored. Bold.',
+      'Warning ignored. Again.',
+      'Warning ignored. A pattern.',
+      'Warning ignored. Impressive.',
+      'Warning ignored. Still no penalty.'
+    ];
+    let ignored = 0;
+    let wobbleTimer = 0;
+
+    button.addEventListener('click', () => {
+      ignored += 1;
+      if (reducedMotion.matches) {
+        flashStage(stage);
+      } else {
+        button.classList.remove('is-wobbling');
+        void button.offsetWidth;
+        button.classList.add('is-wobbling');
+        clearTimeout(wobbleTimer);
+        wobbleTimer = setTimeout(() => button.classList.remove('is-wobbling'), 520);
+      }
+      announce(status, 'Warnings ignored: ' + ignored + '. ' + messages[(ignored - 1) % messages.length]);
+    });
+
+    if (reset) {
+      reset.addEventListener('click', () => {
+        ignored = 0;
+        button.classList.remove('is-wobbling');
+        clearTimeout(wobbleTimer);
+        announce(status, 'Warnings ignored: 0. Reset. Nothing happened.');
+      });
+    }
+  })();
+
+  /* ---------- 4. Wobble links ---------- */
+  (function wobbleToy() {
+    const status = byId('wobble-status');
+    $$('.wobble-link').forEach((link) => {
+      link.addEventListener('focus', () => {
+        announce(status, link.textContent + ' — opens the homepage in this tab.');
+      });
+    });
+  })();
+
+  /* ---------- 5. Click counter ---------- */
+  (function counterToy() {
+    const valueEl = byId('counter-value');
+    const addBtn = byId('counter-add');
+    const resetBtn = byId('counter-reset');
+    const status = byId('counter-status');
+    if (!valueEl || !addBtn) return;
+    const KEY = 'clickToys.counter';
+    let canStore = true;
+    let count = 0;
+
+    try {
+      const stored = parseInt(window.localStorage.getItem(KEY) || '0', 10);
+      if (Number.isFinite(stored) && stored > 0) count = stored;
+    } catch (error) {
+      canStore = false;
+    }
+    valueEl.textContent = String(count);
+
+    addBtn.addEventListener('click', () => {
+      count += 1;
+      valueEl.textContent = String(count);
+      if (canStore) {
+        try { window.localStorage.setItem(KEY, String(count)); }
+        catch (error) { canStore = false; }
+      }
+      announce(status, canStore ? 'Counted. Stored in this browser only.' : 'Counted in memory. Storage is unavailable.');
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        count = 0;
+        valueEl.textContent = '0';
+        if (canStore) {
+          try { window.localStorage.removeItem(KEY); }
+          catch (error) { canStore = false; }
+        }
+        announce(status, 'Counter reset to zero.');
+      });
+    }
+  })();
+
+  /* ---------- 6. Fake double-click definition ---------- */
+  (function definitionToy() {
+    const word = byId('dict-word');
+    const entry = byId('dict-entry');
+    const stamp = byId('dict-stamp');
+    const second = byId('dict-second');
+    const reveal = byId('dict-reveal');
+    const status = byId('dict-status');
+    if (!word || !entry || !reveal) return;
+    let revealed = false;
+
+    function doReveal(source) {
+      if (!revealed) {
+        revealed = true;
+        entry.classList.add('is-revealed');
+        if (stamp) stamp.setAttribute('aria-hidden', 'false');
+        if (second) second.setAttribute('aria-hidden', 'false');
+        reveal.setAttribute('aria-expanded', 'true');
+        reveal.textContent = 'Second definition revealed';
+      }
+      announce(status, source === 'word' ? 'Verified by double-click.' : 'Second definition revealed.');
+    }
+
+    word.addEventListener('dblclick', () => doReveal('word'));
+    reveal.addEventListener('click', () => doReveal('button'));
+  })();
+
+  /* ---------- 7. Cursor follower ---------- */
+  (function followerToy() {
+    const stage = byId('follower-stage');
+    const ring = byId('follow-ring');
+    const note = byId('follower-note');
+    if (!stage || !ring) return;
+    let x = 0, y = 0, targetX = 0, targetY = 0;
+    let started = false;
+    let pressed = false;
+    let task = null;
+    let hasPointer = false;
+
+    function clamp(value, min, max) { return Math.min(Math.max(value, min), max); }
+
+    function tick(dt) {
+      const ease = 1 - Math.exp(-dt * 13);
+      x += (targetX - x) * ease;
+      y += (targetY - y) * ease;
+      const scale = pressed ? 0.78 : 1;
+      ring.style.transform =
+        'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + scale.toFixed(2) + ')';
+    }
+
+    function addTask() {
+      if (!task) {
+        task = tick;
+        Ticker.add(task);
+      }
+    }
+    function removeTask() {
+      if (task) {
+        Ticker.remove(task);
+        task = null;
+      }
+      pressed = false;
+      ring.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(1)';
+    }
+
+    function updateTarget(event) {
+      const rect = stage.getBoundingClientRect();
+      targetX = clamp(event.clientX - rect.left, 0, rect.width);
+      targetY = clamp(event.clientY - rect.top, 0, rect.height);
+      if (!hasPointer) {
+        hasPointer = true;
+        x = targetX;
+        y = targetY;
+      }
+    }
+
+    stage.addEventListener('pointerenter', (event) => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      updateTarget(event);
+      stage.classList.add('is-active');
+      addTask();
+    });
+    stage.addEventListener('pointermove', (event) => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      updateTarget(event);
+      stage.classList.add('is-active');
+      addTask();
+    });
+    stage.addEventListener('pointerdown', (event) => {
+      if (!finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      pressed = true;
+      addTask();
+    });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach((type) => {
+      stage.addEventListener(type, () => {
+        if (type === 'pointerup') pressed = false;
+        if (type === 'pointerleave') {
+          pressed = false;
+          stage.classList.remove('is-active');
+          removeTask();
+        }
+      });
+    });
+
+    stage._syncPointer = () => {
+      const off = !finePointer.matches || reducedMotion.matches;
+      stage.classList.toggle('is-off', off);
+      if (note) note.textContent = reducedMotion.matches ? 'Paused: reduced motion is on.' : 'Needs a mouse or pen.';
+      if (off) {
+        stage.classList.remove('is-active');
+        removeTask();
+      }
+    };
+  })();
+
+  /* ---------- 8. Click ripple ---------- */
+  (function rippleToy() {
+    const stage = byId('ripple-stage');
+    const status = byId('ripple-status');
+    if (!stage) return;
+
+    stage.addEventListener('click', (event) => {
+      const stageRect = stage.getBoundingClientRect();
+      const button = event.target.closest ? event.target.closest('button') : null;
+      let x, y;
+      if (event.detail === 0) {
+        if (!button) return;
+        const rect = button.getBoundingClientRect();
+        x = rect.left + rect.width / 2 - stageRect.left;
+        y = rect.top + rect.height / 2 - stageRect.top;
+      } else if (event.clientX === 0 && event.clientY === 0 && button) {
+        const rect = button.getBoundingClientRect();
+        x = rect.left + rect.width / 2 - stageRect.left;
+        y = rect.top + rect.height / 2 - stageRect.top;
+      } else {
+        x = event.clientX - stageRect.left;
+        y = event.clientY - stageRect.top;
+      }
+
+      const ring = document.createElement('span');
+      ring.className = 'ripple-ring';
+      ring.setAttribute('aria-hidden', 'true');
+      ring.style.left = x.toFixed(1) + 'px';
+      ring.style.top = y.toFixed(1) + 'px';
+      stage.appendChild(ring);
+
+      const reduce = reducedMotion.matches;
+      const life = reduce ? 0.24 : 0.62;
+      const state = { age: 0, life };
+      rippleFx.add(ring, (dt) => {
+        state.age += dt;
+        if (state.age >= state.life) return true;
+        const p = state.age / state.life;
+        if (reduce) {
+          ring.style.opacity = String(1 - p);
+        } else {
+          const scale = 0.4 + p * 8.5;
+          ring.style.opacity = String(1 - p);
+          ring.style.transform = 'scale(' + scale.toFixed(2) + ')';
+        }
+        return false;
+      });
+      announce(status, reduce ? 'Ripple — reduced-motion fade.' : 'Ripple.');
+    });
+  })();
+
+  /* ---------- 9. Runaway "Click me" button ---------- */
+  (function runawayToy() {
+    const stage = byId('runaway-stage');
+    const button = byId('runaway-btn');
+    const status = byId('runaway-status');
+    if (!stage || !button) return;
+    let dodges = 0;
+    let caught = false;
+    let focused = false;
+    let resetTimer = 0;
+    let lastDodge = 0;
+
+    function centerButton() {
+      button.style.left = '50%';
+      button.style.top = '50%';
+      button.style.transform = 'translate(-50%, -50%)';
+      button.classList.remove('is-caught');
+    }
+
+    function reset() {
+      dodges = 0;
+      caught = false;
+      centerButton();
+      button.textContent = 'Click me';
+      announce(status, 'Ready to run again.');
+    }
+
+    stage.addEventListener('pointermove', (event) => {
+      if (caught || focused || !finePointer.matches || reducedMotion.matches || event.pointerType === 'touch') return;
+      if (dodges >= 3) return;
+      const stageRect = stage.getBoundingClientRect();
+      const btnRect = button.getBoundingClientRect();
+      const px = event.clientX - stageRect.left;
+      const py = event.clientY - stageRect.top;
+      const cx = btnRect.left + btnRect.width / 2 - stageRect.left;
+      const cy = btnRect.top + btnRect.height / 2 - stageRect.top;
+      const distance = Math.hypot(px - cx, py - cy);
+      if (distance > 78) return;
+      const now = performance.now();
+      if (now - lastDodge < 160) return;
+      lastDodge = now;
+
+      const maxX = Math.max(0, stage.clientWidth - button.offsetWidth - 16);
+      const maxY = Math.max(0, stage.clientHeight - button.offsetHeight - 16);
+      let bestX = 8, bestY = 8, bestDistance = -1;
+      for (let i = 0; i < 26; i++) {
+        const candidateX = rand(8, maxX || 8);
+        const candidateY = rand(8, maxY || 8);
+        const candidateDistance = Math.hypot(candidateX + button.offsetWidth / 2 - px, candidateY + button.offsetHeight / 2 - py);
+        if (candidateDistance > bestDistance) {
+          bestDistance = candidateDistance;
+          bestX = candidateX;
+          bestY = candidateY;
+        }
+      }
+      button.style.left = Math.round(bestX) + 'px';
+      button.style.top = Math.round(bestY) + 'px';
+      button.style.transform = 'none';
+      dodges += 1;
+      announce(status, 'It dodged. ' + dodges + ' of 3.');
+    });
+
+    button.addEventListener('focus', () => { focused = true; });
+    button.addEventListener('blur', () => { focused = false; });
+
+    button.addEventListener('click', () => {
+      if (caught) return;
+      caught = true;
+      clearTimeout(resetTimer);
+      button.classList.add('is-caught');
+      button.textContent = 'Caught!';
+      announce(status, 'Fine, you got me.');
+      resetTimer = setTimeout(reset, 1600);
+    });
+  })();
+
+  /* ---------- 10. Click sound toggle ---------- */
+  (function soundToy() {
+    const toggle = byId('sound-toggle');
+    const label = byId('sound-label');
+    const status = byId('sound-status');
+    if (!toggle) return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let soundOn = false;
+    let audioContext = null;
+
+    function ensureAudio() {
+      if (!AudioCtx) return false;
+      if (!audioContext) {
+        try { audioContext = new AudioCtx(); }
+        catch (error) { return false; }
+      }
+      if (audioContext.state === 'suspended') {
+        audioContext.resume().catch(() => {});
+      }
+      return true;
+    }
+
+    function playClick() {
+      if (!soundOn || !audioContext) return;
+      try {
+        const t = audioContext.currentTime;
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+        oscillator.type = 'sine';
+        oscillator.frequency.setValueAtTime(620, t);
+        oscillator.frequency.exponentialRampToValueAtTime(240, t + 0.06);
+        gain.gain.setValueAtTime(0.0001, t);
+        gain.gain.exponentialRampToValueAtTime(0.1, t + 0.008);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.09);
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+        oscillator.start(t);
+        oscillator.stop(t + 0.1);
+      } catch (error) { /* sound is optional */ }
+    }
+
+    function paint() {
+      toggle.setAttribute('aria-pressed', String(soundOn));
+      if (label) label.textContent = soundOn ? 'Click sounds: on' : 'Click sounds: off';
+    }
+
+    toggle.addEventListener('click', () => {
+      if (soundOn) {
+        soundOn = false;
+        paint();
+        announce(status, 'Sound off.');
+        return;
+      }
+      if (!ensureAudio()) {
+        soundOn = false;
+        paint();
+        announce(status, 'This browser has no audio engine available.');
+        return;
+      }
+      soundOn = true;
+      paint();
+      playClick();
+      announce(status, 'Sound on. Toy buttons will click.');
+    });
+
+    document.addEventListener('click', (event) => {
+      if (!soundOn) return;
+      const target = event.target;
+      if (target && target.closest && target.closest('[data-sfx]')) playClick();
+    });
+
+    paint();
+  })();
+
+  /* ---------- 11. Cookie clicker (no score) ---------- */
+  (function cookieToy() {
+    const stage = byId('cookie-stage');
+    const button = byId('cookie-btn');
+    const status = byId('cookie-status');
+    if (!stage || !button) return;
+    let lastBite = 0;
+    let restockTimer = 0;
+    const crumbs = ['#c98a4a', '#b97b3f', '#d9a066', '#8b5a2b'];
+
+    button.addEventListener('click', () => {
+      const now = performance.now();
+      if (now - lastBite < 330) return;
+      lastBite = now;
+      button.classList.add('is-biting');
+      clearTimeout(restockTimer);
+      restockTimer = setTimeout(() => button.classList.remove('is-biting'), 350);
+      announce(status, 'Nom.');
+
+      if (reducedMotion.matches) {
+        flashStage(stage);
+        return;
+      }
+
+      const stageRect = stage.getBoundingClientRect();
+      const rect = button.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2 - stageRect.left;
+      const cy = rect.top + rect.height / 2 - stageRect.top;
+      for (let i = 0; i < 6; i++) {
+        const crumb = document.createElement('span');
+        crumb.className = 'crumb';
+        crumb.setAttribute('aria-hidden', 'true');
+        crumb.style.background = pick(crumbs);
+        crumb.style.width = rand(4, 7).toFixed(1) + 'px';
+        crumb.style.height = rand(4, 7).toFixed(1) + 'px';
+        stage.appendChild(crumb);
+        const state = {
+          x: cx + rand(6, 34),
+          y: cy - rand(2, 30),
+          vx: rand(-46, 46),
+          vy: rand(-70, -20),
+          age: 0,
+          life: rand(0.45, 0.7)
+        };
+        crumb.style.transform =
+          'translate3d(' + state.x.toFixed(1) + 'px,' + state.y.toFixed(1) + 'px,0) rotate(0deg)';
+        crumb.style.opacity = '1';
+        crumbFx.add(crumb, (dt) => {
+          state.age += dt;
+          if (state.age >= state.life) return true;
+          state.vy += 520 * dt;
+          state.x += state.vx * dt;
+          state.y += state.vy * dt;
+          crumb.style.opacity = String(Math.max(0, 1 - state.age / state.life));
+          crumb.style.transform =
+            'translate3d(' + state.x.toFixed(1) + 'px,' + state.y.toFixed(1) + 'px,0) rotate(' + (state.age * 300).toFixed(0) + 'deg)';
+          return false;
+        });
+      }
+    });
+  })();
+
+  /* ---------- Pointer-toy media changes ---------- */
+  function syncPointerToys() {
+    const trailStage = byId('trail-stage');
+    const followerStage = byId('follower-stage');
+    if (trailStage && trailStage._syncPointer) trailStage._syncPointer();
+    if (followerStage && followerStage._syncPointer) followerStage._syncPointer();
+    if (reducedMotion.matches) {
+      confettiFx.clear();
+      trailFx.clear();
+      rippleFx.clear();
+      crumbFx.clear();
+    }
+  }
+
+  [reducedMotion, finePointer].forEach((mq) => {
+    if (mq.addEventListener) mq.addEventListener('change', syncPointerToys);
+    else if (mq.addListener) mq.addListener(syncPointerToys);
+  });
+  syncPointerToys();
+
+  /* Pause the shared loop cleanly when the page is hidden. */
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      const followerStage = byId('follower-stage');
+      if (followerStage && followerStage._syncPointer && !finePointer.matches) followerStage._syncPointer();
+    }
+  });
+</script>
+
+</body>
+</html>
