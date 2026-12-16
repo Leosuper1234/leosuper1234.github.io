@@ -201,6 +201,7 @@
 
   .toy-card{
     position:relative;
+    z-index:1;
     display:flex; flex-direction:column;
     width:100%;
     min-width:0;
@@ -210,6 +211,11 @@
     padding:22px;
     box-shadow:0 8px 26px -20px rgba(15,23,42,.45);
   }
+  /* Cards can overlap in the wide layout — hover or focus lifts one to the top
+     so its contents stay readable and reachable. */
+  .toy-field.is-wide .toy-card:hover,
+  .toy-field.is-wide .toy-card:focus-within{ z-index:3; }
+
   .toy-head{
     display:flex; align-items:baseline; gap:9px;
     margin-bottom:7px;
@@ -531,6 +537,16 @@
     pointer-events:none;
     will-change:transform, opacity;
   }
+  /* the floating "+1" — several can be on screen at once */
+  .cookie-plus{
+    position:absolute; left:0; top:0;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.05rem; font-weight:700; line-height:1;
+    color:#b45309;
+    pointer-events:none;
+    will-change:transform, opacity;
+    text-shadow:0 1px 2px rgba(255,255,255,.9);
+  }
 
   /* ---------- FOOTER ---------- */
   footer{
@@ -832,7 +848,7 @@
               </svg>
             </button>
           </div>
-          <p class="toy-status" id="cookie-status" role="status" aria-live="polite" aria-atomic="true">No score. No crumbs left behind.</p>
+          <p class="toy-status" id="cookie-status" role="status" aria-live="polite" aria-atomic="true">No score — the +1 is just for show.</p>
         </article>
 
       </div>
@@ -1000,6 +1016,9 @@
 
     const GAP = 24;
     const WIDE_MIN = 700;
+    /* Cards are allowed to overlap: a card may sink this fraction of its
+       neighbour's height before the layout pushes it further down. */
+    const OVERLAP = 0.34;
     const anchors = new Map();
     const lastHeights = new WeakMap();
     let order = cards.slice();
@@ -1026,11 +1045,11 @@
     /* Put the cards in shuffled DOM order before the first layout. */
     shuffle(order).forEach((card) => field.appendChild(card));
 
-    function overlap(x, y, w, h, ox, oy, ow, oh) {
+    function collides(x, y, w, h, ox, oy, ow, oh) {
       return x < ox + ow + GAP &&
              x + w + GAP > ox &&
-             y < oy + oh + GAP &&
-             y + h + GAP > oy;
+             y < oy + oh &&
+             y + h > oy;
     }
 
     function layout() {
@@ -1073,20 +1092,21 @@
         const h = heights.get(card);
         const a = anchors.get(card);
         const x = Math.round(a.x * Math.max(0, innerW - cardW));
-        let y = Math.round(a.y * 64);
+        let y = Math.round(a.y * 96);
 
-        /* Let the card fall until it clears every neighbour. */
+        /* Let the card fall — but it is allowed to rest partly on top of a
+           neighbour (OVERLAP of the shorter card) instead of clearing it. */
         let moved = true;
         let guard = 0;
         while (moved && guard++ < cards.length + 3) {
           moved = false;
           for (const other of placed) {
-            if (overlap(x, y, cardW, h, other.x, other.y, cardW, other.h)) {
-              const next = other.y + other.h + GAP;
-              if (next > y) {
-                y = next;
-                moved = true;
-              }
+            if (!collides(x, y, cardW, h, other.x, other.y, cardW, other.h)) continue;
+            const slack = Math.min(h, other.h) * OVERLAP;
+            const next = other.y + other.h - slack;
+            if (next > y) {
+              y = next;
+              moved = true;
             }
           }
         }
@@ -1168,6 +1188,7 @@
   const trailFx = makeFxQueue(24);
   const rippleFx = makeFxQueue(8);
   const crumbFx = makeFxQueue(18);
+  const plusFx = makeFxQueue(30);
 
   /* ---------- 1. Confetti click ---------- */
   (function confettiToy() {
@@ -1707,14 +1728,64 @@
     let restockTimer = 0;
     const crumbs = ['#c98a4a', '#b97b3f', '#d9a066', '#8b5a2b'];
 
-    button.addEventListener('click', () => {
+    /* A "+1" pops out of every click. Nothing is counted — several "+1"s can
+       be on screen at once and they overlap freely. */
+    function spawnPlus(event) {
+      const stageRect = stage.getBoundingClientRect();
+      let x, y;
+      if (event.detail === 0 || (event.clientX === 0 && event.clientY === 0)) {
+        const rect = button.getBoundingClientRect();
+        x = rect.left + rect.width / 2 - stageRect.left;
+        y = rect.top + rect.height / 2 - stageRect.top;
+      } else {
+        x = event.clientX - stageRect.left;
+        y = event.clientY - stageRect.top;
+      }
+
+      const plus = document.createElement('span');
+      plus.className = 'cookie-plus';
+      plus.textContent = '+1';
+      plus.setAttribute('aria-hidden', 'true');
+      stage.appendChild(plus);
+
+      const reduce = reducedMotion.matches;
+      const state = {
+        x: x + rand(-10, 10),
+        y: y - 12,
+        drift: rand(-22, 22),
+        age: 0,
+        life: reduce ? 0.6 : 0.85
+      };
+      plus.style.opacity = '1';
+      plus.style.transform =
+        'translate3d(' + state.x.toFixed(1) + 'px,' + state.y.toFixed(1) + 'px,0) translate(-50%, -50%) scale(1)';
+
+      plusFx.add(plus, (dt) => {
+        state.age += dt;
+        if (state.age >= state.life) return true;
+        const p = state.age / state.life;
+        if (!reduce) {
+          state.y -= 46 * dt;
+          state.x += state.drift * dt;
+          plus.style.transform =
+            'translate3d(' + state.x.toFixed(1) + 'px,' + state.y.toFixed(1) + 'px,0) ' +
+            'translate(-50%, -50%) scale(' + (1 + p * 0.22).toFixed(2) + ')';
+        }
+        plus.style.opacity = String(Math.max(0, 1 - p * p));
+        return false;
+      });
+    }
+
+    button.addEventListener('click', (event) => {
+      spawnPlus(event);
+
       const now = performance.now();
       if (now - lastBite < 330) return;
       lastBite = now;
       button.classList.add('is-biting');
       clearTimeout(restockTimer);
       restockTimer = setTimeout(() => button.classList.remove('is-biting'), 350);
-      announce(status, 'Nom.');
+      announce(status, 'Nom. +1 (still no score).');
 
       if (reducedMotion.matches) {
         flashStage(stage);
@@ -1770,6 +1841,7 @@
       trailFx.clear();
       rippleFx.clear();
       crumbFx.clear();
+      plusFx.clear();
     }
   }
 
