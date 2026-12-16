@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leo's homepage</title>
+<meta name="description" content="Lai Ming Long (Leo) — Data Science and Mathematics graduate from HKUST. Multimodal AI evaluation, climate data pipelines, statistics and applied machine learning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #0b1020;
+    --ink-soft:   #151d33;
+    --text:       #0f172a;
+    --muted:      #5b6784;
+    --line:       #e4e8f0;
+    --bg:         #f6f8fc;
+    --card:       #ffffff;
+    --accent:     #4f46e5;
+    --accent-2:   #0ea5e9;
+    --accent-soft:#eef0ff;
+    --radius:     18px;
+    --maxw:       1120px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; scroll-padding-top:76px; }
+
+  body{
+    margin:0;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.brand{ font-family:'Space Grotesk', 'Inter', sans-serif; letter-spacing:-0.02em; }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,16,32,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    color:#fff; font-weight:700; font-size:1.02rem; letter-spacing:-0.01em;
+    display:flex; align-items:center; gap:10px;
+  }
+  .brand span{
+    display:inline-grid; place-items:center;
+    width:28px; height:28px; border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-size:.78rem; font-weight:700; color:#fff;
+  }
+  .nav-links{ display:flex; gap:6px; }
+  .nav-links a{
+    color:#c3cce0; text-decoration:none; font-size:.9rem; font-weight:500;
+    padding:8px 12px; border-radius:9px; transition:background .18s, color .18s;
+  }
+  .nav-links a:hover{ background:rgba(255,255,255,.09); color:#fff; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 560px at 12% -15%, #2b3a7a 0%, transparent 62%),
+      radial-gradient(900px 520px at 92% 4%, #0d5c6b 0%, transparent 58%),
+      var(--ink);
+    color:#e8ecf7;
+    padding:88px 0 78px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
+    mask-image:radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
+    pointer-events:none;
+  }
+  .hero .wrap{ position:relative; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#9fb0e8;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    padding:7px 14px; border-radius:999px;
+  }
+  .eyebrow i{
+    width:7px; height:7px; border-radius:50%;
+    background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.2);
+  }
+
+  .hero h1{
+    font-size:clamp(2.3rem, 6vw, 3.9rem);
+    line-height:1.06; margin:22px 0 0; font-weight:700; color:#fff;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, #8ab4ff 0%, #5eead4 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .role{
+    margin:14px 0 0; font-size:1.08rem; font-weight:600; color:#a9b8dd;
+  }
+  .hero p.lead{
+    margin:20px 0 0; max-width:640px;
+    font-size:1.04rem; color:#c2ccdf;
+  }
+
+  .cta-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:12px 22px; border-radius:11px;
+    font-size:.94rem; font-weight:600; text-decoration:none;
+    transition:transform .16s, box-shadow .16s, background .16s, border-color .16s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--accent), #6d5efc);
+    color:#fff; box-shadow:0 10px 26px -10px rgba(79,70,229,.85);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 32px -10px rgba(79,70,229,.95); }
+  .btn-ghost{
+    color:#dbe3f5; border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.05);
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,.12); transform:translateY(-2px); }
+
+  .stats{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    gap:14px; margin-top:56px;
+  }
+  .stat{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:14px; padding:18px 20px;
+  }
+  .stat b{
+    display:block; font-family:'Space Grotesk', sans-serif;
+    font-size:1.5rem; font-weight:700; color:#fff; line-height:1.2;
+  }
+  .stat small{ font-size:.8rem; color:#9aa8c6; letter-spacing:.02em; }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{ padding:78px 0; }
+  section.block + section.block{ border-top:1px solid var(--line); }
+
+  .section-head{ margin-bottom:36px; }
+  .kicker{
+    font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent);
+  }
+  .section-head h2{
+    font-size:clamp(1.55rem, 3.2vw, 2.05rem);
+    margin:10px 0 0; font-weight:700;
+  }
+  .section-head p{ margin:12px 0 0; color:var(--muted); max-width:620px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.55fr 1fr; gap:40px; align-items:start;
+  }
+  .about-copy p{ margin:0 0 16px; color:#33405c; }
+  .about-copy p:last-child{ margin-bottom:0; }
+  .about-copy strong{ color:var(--text); font-weight:600; }
+
+  .interest-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:26px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .interest-card h3{ margin:0 0 16px; font-size:1rem; font-weight:600; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:.82rem; font-weight:500; color:#3b4763;
+    background:#f1f4fa; border:1px solid #e2e8f3;
+    padding:6px 12px; border-radius:999px;
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:32px 32px 32px 34px;
+    position:relative; overflow:hidden;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .edu-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:5px;
+    background:linear-gradient(180deg, var(--accent), var(--accent-2));
+  }
+  .edu-top{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:14px; align-items:baseline; }
+  .edu-card h3{ margin:0; font-size:1.2rem; font-weight:700; }
+  .edu-card .school{ color:var(--muted); font-size:.96rem; margin-top:4px; }
+  .edu-badge{
+    font-size:.78rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+    color:#0b6b4f; background:#e6f7ef; border:1px solid #bfe9d6;
+    padding:6px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .edu-facts{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:14px; margin-top:24px; padding-top:24px; border-top:1px solid var(--line);
+  }
+  .edu-facts div small{ display:block; font-size:.76rem; color:var(--muted); letter-spacing:.04em; text-transform:uppercase; }
+  .edu-facts div b{ font-family:'Space Grotesk', sans-serif; font-size:1.02rem; font-weight:600; }
+
+  .awards{ margin:24px 0 0; padding:0; list-style:none; display:grid; gap:10px; }
+  .awards li{
+    display:flex; gap:12px; align-items:flex-start;
+    font-size:.94rem; color:#33405c;
+  }
+  .awards li::before{
+    content:"★"; color:var(--accent); font-size:.82rem; line-height:1.7;
+  }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:18px;
+  }
+  .skill-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:26px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .skill-card h3{
+    margin:0 0 4px; font-size:1rem; font-weight:700;
+    display:flex; align-items:center; gap:10px;
+  }
+  .skill-card h3 i{
+    display:inline-grid; place-items:center; width:30px; height:30px;
+    border-radius:9px; background:var(--accent-soft); color:var(--accent);
+    font-style:normal; font-size:.9rem;
+  }
+  .skill-card p.sub{ margin:0 0 16px; font-size:.85rem; color:var(--muted); }
+  .skill-list{ display:flex; flex-wrap:wrap; gap:7px; }
+  .skill-list span{
+    font-size:.82rem; font-weight:500; color:#39445e;
+    background:#f4f6fb; border:1px solid #e5eaf4;
+    padding:6px 11px; border-radius:8px;
+  }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:32px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .exp-head{ display:flex; flex-wrap:wrap; gap:12px; justify-content:space-between; align-items:baseline; }
+  .exp-card h3{ margin:0; font-size:1.15rem; font-weight:700; max-width:640px; }
+  .exp-tag{
+    font-size:.76rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    color:var(--accent); background:var(--accent-soft);
+    padding:6px 12px; border-radius:999px; white-space:nowrap;
+  }
+  .exp-role{ color:var(--muted); font-size:.92rem; margin-top:6px; }
+  .exp-card ul{ margin:22px 0 0; padding:0; list-style:none; display:grid; gap:14px; }
+  .exp-card li{
+    position:relative; padding-left:22px; font-size:.96rem; color:#33405c;
+  }
+  .exp-card li::before{
+    content:""; position:absolute; left:0; top:.62em;
+    width:7px; height:7px; border-radius:2px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  .exp-card li strong{ color:var(--text); font-weight:600; }
+
+  .metrics{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:14px; margin-top:26px; padding-top:26px; border-top:1px solid var(--line);
+  }
+  .metric small{ display:block; font-size:.76rem; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; }
+  .metric b{ font-family:'Space Grotesk', sans-serif; font-size:1.25rem; font-weight:700; color:var(--accent); }
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:30px;
+    display:flex; gap:22px; align-items:flex-start;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .pub-icon{
+    flex:0 0 auto; width:46px; height:46px; border-radius:12px;
+    display:grid; place-items:center;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    color:#fff; font-weight:700; font-size:.95rem;
+    font-family:'Space Grotesk', sans-serif;
+  }
+  .pub-body h3{ margin:0 0 10px; font-size:1.06rem; font-weight:700; line-height:1.4; }
+  .pub-authors{ font-size:.9rem; color:var(--muted); margin:0 0 6px; }
+  .pub-authors b{ color:var(--text); font-weight:600; }
+  .pub-venue{ font-size:.9rem; color:var(--muted); margin:0 0 16px; }
+  .pub-link{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.88rem; font-weight:600; color:var(--accent);
+    text-decoration:none; border-bottom:1.5px solid rgba(79,70,229,.3);
+    padding-bottom:2px; transition:border-color .18s;
+  }
+  .pub-link:hover{ border-color:var(--accent); }
+
+  /* ---------- CONTACT ---------- */
+  .contact-panel{
+    position:relative; overflow:hidden;
+    background:radial-gradient(700px 340px at 10% 0%, #2b3a7a 0%, transparent 62%), var(--ink);
+    border-radius:22px; padding:56px 44px; color:#e8ecf7;
+    text-align:center;
+  }
+  .contact-panel::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(60% 80% at 50% 50%, #000, transparent);
+    mask-image:radial-gradient(60% 80% at 50% 50%, #000, transparent);
+  }
+  .contact-panel > *{ position:relative; }
+  .contact-panel h2{ font-size:clamp(1.6rem, 3.6vw, 2.1rem); margin:0 0 12px; color:#fff; }
+  .contact-panel p{ margin:0 auto 30px; color:#b6c2da; max-width:520px; }
+  .contact-email{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk', sans-serif; font-size:1.02rem; font-weight:600;
+    color:#fff; text-decoration:none;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.2);
+    padding:14px 26px; border-radius:12px;
+    transition:background .18s, transform .18s;
+  }
+  .contact-email:hover{ background:rgba(255,255,255,.17); transform:translateY(-2px); }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:34px 0 44px; text-align:center;
+    color:var(--muted); font-size:.86rem;
+  }
+  footer .wrap{ display:flex; flex-direction:column; gap:6px; }
+
+  /* ---------- REVEAL ---------- */
+  .js [data-reveal]{
+    opacity:0; transform:translateY(16px);
+    transition:opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .js [data-reveal].in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .js [data-reveal]{ opacity:1; transform:none; transition:none; }
+    .btn:hover, .contact-email:hover{ transform:none; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .about-grid{ grid-template-columns:1fr; gap:28px; }
+    .skills-grid{ grid-template-columns:1fr; }
+    .stats{ grid-template-columns:repeat(2, 1fr); }
+    .edu-facts{ grid-template-columns:1fr; gap:16px; }
+    .metrics{ grid-template-columns:1fr; gap:16px; }
+  }
+  @media (max-width: 720px){
+    .nav-links{ display:none; }
+    .hero{ padding:60px 0 56px; }
+    section.block{ padding:56px 0; }
+    .edu-card, .exp-card, .pub-card, .skill-card, .interest-card{ padding:24px; }
+    .edu-card{ padding-left:26px; }
+    .pub-card{ flex-direction:column; gap:16px; }
+    .contact-panel{ padding:44px 24px; }
+    .contact-email{ font-size:.92rem; padding:13px 18px; word-break:break-all; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> Data Science &amp; Mathematics · HKUST</div>
+
+    <h1>Lai Ming Long, <em>Leo</em></h1>
+    <p class="role">Data Scientist · Mathematician · Math &amp; AI Enthusiast</p>
+
+    <p class="lead">
+      Data science and mathematics graduate from HKUST with end-to-end statistics and applied AI experience, open to opportunities in data science, machine learning research, and AI evaluation.
+      </p>
+
+
+    <div class="stats">
+      <div class="stat"><b>First Class</b><small>Honours, HKUST</small></div>
+      <div class="stat"><b>3.765 / 4.3</b><small>Cumulative GPA</small></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">About</div>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          <p>
+            I'm <strong>Leo</strong> — a data science and mathematics graduate from
+            the Hong Kong University of Science and Technology. My work sits at the
+            intersection of <strong>rigorous statistics</strong> and
+            <strong>applied AI</strong>: I like owning a problem end to end, from
+            raw data collection and cleaning, through modelling and evaluation, to
+            the visualisations and reports that make the results legible to everyone else.
+          </p>
+          <p>
+            I'm a <strong>math and AI enthusiast</strong> in the plain sense: I enjoy
+            the subject, I read about it for fun, and I like building things that put
+            it to work. I'm currently open to opportunities in data science, machine
+            learning research, and AI evaluation.
+          </p>
+        </div>
+
+        <aside class="interest-card" data-reveal>
+          <h3>Research &amp; working interests</h3>
+          <div class="chips">
+            <span class="chip">Multimodal evaluation</span>
+            <span class="chip">Vision-language models</span>
+            <span class="chip">Benchmark design</span>
+            <span class="chip">Climate services</span>
+            <span class="chip">Bayesian statistics</span>
+            <span class="chip">Stochastic modelling</span>
+            <span class="chip">Statistical inference</span>
+            <span class="chip">Reproducible pipelines</span>
+            <span class="chip">Applied machine learning</span>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EDUCATION ============ -->
+  <section class="block" id="education">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Education</div>
+        <h2>Hong Kong University of Science and Technology</h2>
+      </div>
+
+      <div class="edu-card" data-reveal>
+        <div class="edu-top">
+          <div>
+            <h3>BSc in Data Science and Technology</h3>
+            <div class="school">Additional Major in Mathematics · HKUST</div>
+          </div>
+          <div class="edu-badge">First Class Honours</div>
+        </div>
+
+        <div class="edu-facts">
+          <div>
+            <small>Cumulative GPA</small>
+            <b>3.765 / 4.3</b>
+          </div>
+          <div>
+            <small>Dean's List</small>
+            <b>Fall 2023 – Fall 2025 (all semesters)</b>
+          </div>
+          <div>
+            <small>Scholarships</small>
+            <b>University Scholarship Scheme 2024/25 &amp; 2025/26</b>
+          </div>
+        </div>
+
+        <ul class="awards">
+          <li>Dean's List — Fall 2023 through Fall 2025, every semester.</li>
+          <li>University Scholarship Scheme for Continuing Undergraduate Students (2024/25).</li>
+          <li>University Scholarship Scheme for Continuing Undergraduate Students (2025/26).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="block" id="skills">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Skills</div>
+        <h2>What I work with</h2>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card" data-reveal>
+          <h3><i>&lt;/&gt;</i> Programming</h3>
+          <p class="sub">Data wrangling, modelling and visualisation in Python; performance-minded C++.</p>
+          <div class="skill-list">
+            <span>Python</span>
+            <span>NumPy</span>
+            <span>Pandas</span>
+            <span>Matplotlib</span>
+            <span>PyTorch</span>
+            <span>Keras</span>
+            <span>scikit-learn</span>
+            <span>C++ (STL)</span>
+            <span>SQL</span>
+            <span>R</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-reveal>
+          <h3><i>∑</i> Mathematics &amp; Statistics</h3>
+          <p class="sub">The theory underneath the models — and the language for uncertainty.</p>
+          <div class="skill-list">
+            <span>Probability</span>
+            <span>Stochastic Modelling</span>
+            <span>Linear Algebra</span>
+            <span>Calculus</span>
+            <span>Discrete Mathematics</span>
+            <span>Statistical Inference</span>
+            <span>Regression Analysis</span>
+            <span>Bayesian Statistics</span>
+            <span>Multivariate Analysis</span>
+          </div>
+        </div>
+
+        <div class="skill-card" data-reveal>
+          <h3><i>⚙</i> Tools &amp; Workflow</h3>
+          <p class="sub">Reproducible environments, clean documents, and modern API-driven tooling.</p>
+          <div class="skill-list">
+            <span>Git</span>
+            <span>Conda</span>
+            <span>Jupyter</span>
+            <span>OpenAI API</span>
+            <span>LaTeX</span>
+            <span>Microsoft Word</span>
+            <span>Excel</span>
+            <span>PowerPoint</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="block" id="experience">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Relevant Experience</div>
+        <h2>Research &amp; project work</h2>
+      </div>
+
+      <div class="exp-card" data-reveal>
+        <div class="exp-head">
+          <h3>Automated Climate Science Benchmark for Vision-Language Models</h3>
+          <div class="exp-tag">Research Project</div>
+        </div>
+        <div class="exp-role">End-to-end benchmark design, data pipeline engineering &amp; model evaluation</div>
+
+        <ul>
+          <li>
+            Designed and implemented an <strong>end-to-end pipeline</strong> for collecting,
+            processing, analysing and visualising diverse climate datasets spanning
+            <strong>400+ events across 10 categories</strong>.
+          </li>
+          <li>
+            Generated <strong>3,000+ evaluation questions</strong> from those
+            visualisations to probe the visual reasoning capabilities of
+            vision-language models.
+          </li>
+          <li>
+            Built an <strong>evaluation pipeline</strong> that prompts the VLM through
+            OpenAI's API, captures responses in structured <strong>JSON</strong>, and
+            automatically computes MCQ performance metrics for downstream analysis.
+          </li>
+          <li>
+            Made the whole workflow <strong>reproducible and automated</strong> — from
+            raw data to scored results — so that new models can be benchmarked without
+            manual intervention.
+          </li>
+        </ul>
+
+        <div class="metrics">
+          <div class="metric"><small>Climate events</small><b>400+</b></div>
+          <div class="metric"><small>Event categories</small><b>10</b></div>
+          <div class="metric"><small>Evaluation questions</small><b>3,000+</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PUBLICATIONS ============ -->
+  <section class="block" id="publications">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Publications</div>
+        <h2>Research output</h2>
+      </div>
+
+      <div class="pub-card" data-reveal>
+        <div class="pub-icon">arXiv</div>
+        <div class="pub-body">
+          <h3>S2SServiceBench: A Multimodal Benchmark for Last-Mile S2S Climate Services</h3>
+          <p class="pub-authors">
+            Li, C., Deng, W., Sun, Z., Jin, M., Cui, H., Li, H., Li, S., Yu, M. K.,
+            <b>Lai, M. L.</b>, Yang, Y., Lu, M., &amp; Yuan, B.
+          </p>
+          <p class="pub-venue">arXiv:2602.14017 · 2026</p>
+          <a class="pub-link" href="https://arxiv.org/abs/2602.14017" target="_blank" rel="noopener">
+            Read on arXiv ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section class="block" id="contact">
+    <div class="wrap">
+      <div class="contact-panel" data-reveal>
+        <h2>Let's talk</h2>
+        <p>
+          Open to conversations about data science roles, ML research, and
+          benchmark or evaluation work. The fastest way to reach me is email.
+        </p>
+        <a class="contact-email" href="mailto:laiminglong610@gmail.com">
+          ✉ laiminglong610@gmail.com
+        </a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Lai Ming Long, Leo</div>
+    <div>Data Science &amp; Mathematics · HKUST</div>
+  </div>
+</footer>
+
+<script>
+  // Mark JS as available so reveal animations only apply when JS runs
+  document.documentElement.classList.add('js');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el, i) => {
+      el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
