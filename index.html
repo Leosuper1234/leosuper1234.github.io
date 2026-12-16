@@ -58,6 +58,7 @@
   .brand{
     color:#fff; font-weight:700; font-size:1.02rem; letter-spacing:-0.01em;
     display:flex; align-items:center; gap:10px;
+    text-decoration:none;
   }
   .brand span{
     display:inline-grid; place-items:center;
@@ -71,6 +72,50 @@
     padding:8px 12px; border-radius:9px; transition:background .18s, color .18s;
   }
   .nav-links a:hover{ background:rgba(255,255,255,.09); color:#fff; }
+
+  /* "More" dropdown */
+  .nav-more{ position:relative; }
+  .nav-more-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 12px; border-radius:9px;
+    color:#c3cce0; font-size:.9rem; font-weight:500;
+    cursor:pointer; user-select:none; list-style:none;
+    transition:background .18s, color .18s;
+  }
+  .nav-more-toggle::-webkit-details-marker{ display:none; }
+  .nav-more-toggle:hover,
+  .nav-more-toggle:focus-visible,
+  .nav-more[open] .nav-more-toggle{
+    background:rgba(255,255,255,.09); color:#fff;
+  }
+  .nav-more-toggle:focus-visible{ outline:2px solid #8ab4ff; outline-offset:2px; }
+  .nav-more-caret{
+    font-size:.72rem; line-height:1; transition:transform .18s;
+  }
+  .nav-more[open] .nav-more-caret{ transform:rotate(180deg); }
+  .nav-more-menu{
+    position:absolute; top:calc(100% + 10px); right:0; z-index:60;
+    display:grid; gap:2px; padding:7px;
+    min-width:184px; max-width:calc(100vw - 32px);
+    background:#131b31;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:13px;
+    box-shadow:0 18px 42px -12px rgba(0,0,0,.65);
+  }
+  .nav-more-menu a{
+    display:block; padding:10px 12px; border-radius:8px;
+    color:#cbd5ea; font-size:.9rem; font-weight:500; text-decoration:none;
+    white-space:nowrap;
+    transition:background .18s, color .18s;
+  }
+  .nav-more-menu a:hover,
+  .nav-more-menu a:focus-visible{
+    background:rgba(255,255,255,.08); color:#fff;
+  }
+  .nav-more-menu a:focus-visible{ outline:2px solid #8ab4ff; outline-offset:2px; }
+  .nav-more-menu a[aria-current="page"]{
+    background:rgba(255,255,255,.1); color:#fff;
+  }
 
   /* ---------- HERO ---------- */
   .hero{
@@ -387,6 +432,19 @@
 <!-- ============ NAV ============ -->
 <header class="nav">
   <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Leo's homepage">
+      <span aria-hidden="true">LM</span>
+    </a>
+
+    <details class="nav-more">
+      <summary class="nav-more-toggle" aria-controls="more-menu">
+        More <span class="nav-more-caret" aria-hidden="true">▾</span>
+      </summary>
+      <nav class="nav-more-menu" id="more-menu" aria-label="More pages">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="click-toys.html">Click Toys</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -658,6 +716,25 @@
   document.documentElement.classList.add('js');
 
   document.getElementById('year').textContent = new Date().getFullYear();
+
+  // "More" dropdown: close on outside click or Escape
+  const navMore = document.querySelector('.nav-more');
+  if (navMore) {
+    const navMoreToggle = navMore.querySelector('summary');
+
+    document.addEventListener('click', (event) => {
+      if (navMore.open && !navMore.contains(event.target)) {
+        navMore.open = false;
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMore.open) {
+        navMore.open = false;
+        navMoreToggle.focus();
+      }
+    });
+  }
 
   // Scroll reveal
   const revealEls = document.querySelectorAll('[data-reveal]');
