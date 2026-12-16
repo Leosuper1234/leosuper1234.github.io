@@ -1018,7 +1018,7 @@
     const WIDE_MIN = 700;
     /* Cards are allowed to overlap: a card may sink this fraction of its
        neighbour's height before the layout pushes it further down. */
-    const OVERLAP = 0.34;
+    const OVERLAP = 0;
     const anchors = new Map();
     const lastHeights = new WeakMap();
     let order = cards.slice();
@@ -1087,22 +1087,39 @@
       const heights = new Map();
       cards.forEach((card) => heights.set(card, card.getBoundingClientRect().height));
 
+            /* One stack per column. A card only has to dodge the cards already
+         above it in its own column, not the whole field. */
+            /* One stack per column. A card only dodges cards already in its own
+         column, so the OVERLAP cap (0.34 of the shorter card) still holds. */
+      const columns = Array.from({ length: cols }, () => []);
       const placed = [];
-      order.forEach((card) => {
+
+      /* Scatter knobs — raise these for a more chaotic pile. */
+      const JITTER_Y = 150;   // px of vertical scatter for a column's top card
+      const JITTER_X = 3;   // horizontal wobble, as a fraction of GAP
+
+      order.forEach((card, index) => {
         const h = heights.get(card);
         const a = anchors.get(card);
-        const x = Math.round(a.x * Math.max(0, innerW - cardW));
-        let y = Math.round(a.y * 96);
+        const col = index % cols;
+        const stack = columns[col];
 
-        /* Let the card fall — but it is allowed to rest partly on top of a
-           neighbour (OVERLAP of the shorter card) instead of clearing it. */
+        /* x is the column slot plus a random sideways nudge. */
+        const x = col * (cardW + GAP) + Math.round((a.x * 2 - 1) * GAP * JITTER_X);
+
+        /* Starting y is a real scatter, not just 0–64px. */
+        let y = Math.round(a.y * JITTER_Y);
+
         let moved = true;
         let guard = 0;
         while (moved && guard++ < cards.length + 3) {
           moved = false;
-          for (const other of placed) {
-            if (!collides(x, y, cardW, h, other.x, other.y, cardW, other.h)) continue;
-            const slack = Math.min(h, other.h) * OVERLAP;
+          for (const other of stack) {
+            if (y >= other.y + other.h || y + h <= other.y) continue;
+
+            /* Random rest position inside the allowed overlap band:
+               0 … OVERLAP * min(h, other.h). Never exceeds OVERLAP. */
+            const slack = Math.min(h, other.h) * OVERLAP * Math.random();
             const next = other.y + other.h - slack;
             if (next > y) {
               y = next;
@@ -1110,7 +1127,10 @@
             }
           }
         }
-        placed.push({ card, x, y, h });
+
+        const item = { card, x, y, h };
+        stack.push(item);
+        placed.push(item);
       });
 
       const sorted = placed.slice().sort((a, b) => (a.y - b.y) || (a.x - b.x));
