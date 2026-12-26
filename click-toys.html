@@ -68,7 +68,12 @@
     background:linear-gradient(135deg, var(--accent), var(--accent-2));
     font-size:.78rem; font-weight:700; color:#fff;
   }
-
+  .nav-links{ display:flex; gap:6px; }
+  .nav-links a{
+    color:#c3cce0; text-decoration:none; font-size:.9rem; font-weight:500;
+    padding:8px 12px; border-radius:9px; transition:background .18s, color .18s;
+  }
+  .nav-links a:hover{ background:rgba(255,255,255,.09); color:#fff; }
   /* "More" dropdown */
   .nav-more{ position:relative; }
   .nav-more-toggle{
@@ -611,7 +616,9 @@
     <a class="brand" href="index.html" aria-label="Leo's homepage">
       <span aria-hidden="true">LM</span>
     </a>
-
+    <nav class="nav-links">
+    <a href="project.html">Projects</a>
+    </nav>
     <details class="nav-more">
       <summary class="nav-more-toggle" aria-controls="more-menu">
         More <span class="nav-more-caret" aria-hidden="true">▾</span>

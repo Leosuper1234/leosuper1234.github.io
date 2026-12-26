@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Climate Science VLM Benchmark — Leo's projects</title>
+<meta name="description" content="Automated climate science benchmark for vision-language models: 494 events, 10 categories, 3,430 expert-verified questions, and an evaluation of Qwen3-VL-32B-Instruct and GLM-4.6V.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:        #0b1020;
+    --ink-soft:   #151d33;
+    --text:       #0f172a;
+    --muted:      #5b6784;
+    --line:       #e4e8f0;
+    --bg:         #f6f8fc;
+    --card:       #ffffff;
+    --accent:     #4f46e5;
+    --accent-2:   #0ea5e9;
+    --accent-soft:#eef0ff;
+    --radius:     18px;
+    --maxw:       1120px;
+  }
+
+  *{ box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; scroll-padding-top:76px; }
+
+  body{
+    margin:0;
+    font-family:'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.brand{ font-family:'Space Grotesk', 'Inter', sans-serif; letter-spacing:-0.02em; }
+
+  a{ color:inherit; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 24px; }
+
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
+  }
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,16,32,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .brand{
+    color:#fff; font-weight:700; font-size:1.02rem; letter-spacing:-0.01em;
+    display:flex; align-items:center; gap:10px;
+    text-decoration:none;
+  }
+  .brand span{
+    display:inline-grid; place-items:center;
+    width:28px; height:28px; border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+    font-size:.78rem; font-weight:700; color:#fff;
+  }
+  .nav-links{ display:flex; gap:6px; }
+  .nav-links a{
+    color:#c3cce0; text-decoration:none; font-size:.9rem; font-weight:500;
+    padding:8px 12px; border-radius:9px; transition:background .18s, color .18s;
+  }
+  .nav-links a:hover{ background:rgba(255,255,255,.09); color:#fff; }
+  .nav-links a[aria-current="page"]{ background:rgba(255,255,255,.1); color:#fff; }
+
+  /* "More" dropdown */
+  .nav-more{ position:relative; }
+  .nav-more-toggle{
+    display:inline-flex; align-items:center; gap:6px;
+    padding:8px 12px; border-radius:9px;
+    color:#c3cce0; font-size:.9rem; font-weight:500;
+    cursor:pointer; user-select:none; list-style:none;
+    transition:background .18s, color .18s;
+  }
+  .nav-more-toggle::-webkit-details-marker{ display:none; }
+  .nav-more-toggle:hover,
+  .nav-more-toggle:focus-visible,
+  .nav-more[open] .nav-more-toggle{
+    background:rgba(255,255,255,.09); color:#fff;
+  }
+  .nav-more-toggle:focus-visible{ outline:2px solid #8ab4ff; outline-offset:2px; }
+  .nav-more-caret{
+    font-size:.72rem; line-height:1; transition:transform .18s;
+  }
+  .nav-more[open] .nav-more-caret{ transform:rotate(180deg); }
+  .nav-more-menu{
+    position:absolute; top:calc(100% + 10px); right:0; z-index:60;
+    display:grid; gap:2px; padding:7px;
+    min-width:184px; max-width:calc(100vw - 32px);
+    background:#131b31;
+    border:1px solid rgba(255,255,255,.13);
+    border-radius:13px;
+    box-shadow:0 18px 42px -12px rgba(0,0,0,.65);
+  }
+  .nav-more-menu a{
+    display:block; padding:10px 12px; border-radius:8px;
+    color:#cbd5ea; font-size:.9rem; font-weight:500; text-decoration:none;
+    white-space:nowrap;
+    transition:background .18s, color .18s;
+  }
+  .nav-more-menu a:hover,
+  .nav-more-menu a:focus-visible{
+    background:rgba(255,255,255,.08); color:#fff;
+  }
+  .nav-more-menu a:focus-visible{ outline:2px solid #8ab4ff; outline-offset:2px; }
+  .nav-more-menu a[aria-current="page"]{
+    background:rgba(255,255,255,.1); color:#fff;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative; overflow:hidden;
+    background:
+      radial-gradient(1100px 560px at 12% -15%, #2b3a7a 0%, transparent 62%),
+      radial-gradient(900px 520px at 92% 4%, #0d5c6b 0%, transparent 58%),
+      var(--ink);
+    color:#e8ecf7;
+    padding:88px 0 78px;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
+    mask-image:radial-gradient(70% 70% at 50% 30%, #000 0%, transparent 100%);
+    pointer-events:none;
+  }
+  .hero .wrap{ position:relative; }
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:.78rem; font-weight:600; letter-spacing:.12em; text-transform:uppercase;
+    color:#9fb0e8;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.12);
+    padding:7px 14px; border-radius:999px;
+  }
+  .eyebrow i{
+    width:7px; height:7px; border-radius:50%;
+    background:#4ade80; box-shadow:0 0 0 3px rgba(74,222,128,.2);
+  }
+
+  .hero h1{
+    font-size:clamp(2.3rem, 6vw, 3.9rem);
+    line-height:1.06; margin:22px 0 0; font-weight:700; color:#fff;
+  }
+  .hero h1 em{
+    font-style:normal;
+    background:linear-gradient(100deg, #8ab4ff 0%, #5eead4 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .hero .role{
+    margin:14px 0 0; font-size:1.08rem; font-weight:600; color:#a9b8dd;
+  }
+  .hero p.lead{
+    margin:20px 0 0; max-width:640px;
+    font-size:1.04rem; color:#c2ccdf;
+  }
+
+  .cta-row{ display:flex; flex-wrap:wrap; gap:12px; margin-top:34px; }
+  .cta-row.center{ justify-content:center; }
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:12px 22px; border-radius:11px;
+    font-size:.94rem; font-weight:600; text-decoration:none;
+    transition:transform .16s, box-shadow .16s, background .16s, border-color .16s;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg, var(--accent), #6d5efc);
+    color:#fff; box-shadow:0 10px 26px -10px rgba(79,70,229,.85);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 14px 32px -10px rgba(79,70,229,.95); }
+  .btn-ghost{
+    color:#dbe3f5; border:1px solid rgba(255,255,255,.2);
+    background:rgba(255,255,255,.05);
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,.12); transform:translateY(-2px); }
+
+  .stats{
+    display:grid; grid-template-columns:repeat(4, 1fr);
+    gap:14px; margin-top:56px;
+  }
+  .stat{
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.11);
+    border-radius:14px; padding:18px 20px;
+  }
+  .stat b{
+    display:block; font-family:'Space Grotesk', sans-serif;
+    font-size:1.5rem; font-weight:700; color:#fff; line-height:1.2;
+  }
+  .stat small{ font-size:.8rem; color:#9aa8c6; letter-spacing:.02em; }
+
+  /* ---------- SECTIONS ---------- */
+  section.block{ padding:78px 0; }
+  section.block + section.block{ border-top:1px solid var(--line); }
+
+  .section-head{ margin-bottom:36px; }
+  .kicker{
+    font-size:.74rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--accent);
+  }
+  .section-head h2{
+    font-size:clamp(1.55rem, 3.2vw, 2.05rem);
+    margin:10px 0 0; font-weight:700;
+  }
+  .section-head p{ margin:12px 0 0; color:var(--muted); max-width:680px; }
+
+  /* ---------- ABOUT (base, kept for consistency) ---------- */
+  .about-grid{
+    display:grid; grid-template-columns:1.55fr 1fr; gap:40px; align-items:start;
+  }
+  .about-copy p{ margin:0 0 16px; color:#33405c; }
+  .about-copy p:last-child{ margin-bottom:0; }
+  .about-copy strong{ color:var(--text); font-weight:600; }
+
+  .interest-card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:26px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .interest-card h3{ margin:0 0 16px; font-size:1rem; font-weight:600; }
+  .chips{ display:flex; flex-wrap:wrap; gap:8px; }
+  .chip{
+    font-size:.82rem; font-weight:500; color:#3b4763;
+    background:#f1f4fa; border:1px solid #e2e8f3;
+    padding:6px 12px; border-radius:999px;
+  }
+
+  /* ---------- CONTACT PANEL / FOOTER ---------- */
+  .contact-panel{
+    position:relative; overflow:hidden;
+    background:radial-gradient(700px 340px at 10% 0%, #2b3a7a 0%, transparent 62%), var(--ink);
+    border-radius:22px; padding:56px 44px; color:#e8ecf7;
+    text-align:center;
+  }
+  .contact-panel::before{
+    content:""; position:absolute; inset:0;
+    background-image:
+      linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+    background-size:48px 48px;
+    -webkit-mask-image:radial-gradient(60% 80% at 50% 50%, #000, transparent);
+    mask-image:radial-gradient(60% 80% at 50% 50%, #000, transparent);
+  }
+  .contact-panel > *{ position:relative; }
+  .contact-panel h2{ font-size:clamp(1.6rem, 3.6vw, 2.1rem); margin:0 0 12px; color:#fff; }
+  .contact-panel p{ margin:0 auto 30px; color:#b6c2da; max-width:560px; }
+
+  footer{
+    padding:34px 0 44px; text-align:center;
+    color:var(--muted); font-size:.86rem;
+  }
+  footer .wrap{ display:flex; flex-direction:column; gap:6px; }
+
+  /* ---------- REVEAL ---------- */
+  .js [data-reveal]{
+    opacity:0; transform:translateY(16px);
+    transition:opacity .6s cubic-bezier(.22,.61,.36,1), transform .6s cubic-bezier(.22,.61,.36,1);
+  }
+  .js [data-reveal].in{ opacity:1; transform:none; }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .js [data-reveal]{ opacity:1; transform:none; transition:none; }
+    .btn:hover{ transform:none; }
+  }
+
+  /* ============================================================
+     PROJECT PAGE
+     ============================================================ */
+  .hero.project{ padding:78px 0 68px; }
+  .hero.project h1{ font-size:clamp(2.05rem, 5vw, 3.3rem); }
+
+  .pill-row{ display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+  .pill{
+    font-size:.78rem; font-weight:500; color:#b9c6e4;
+    background:rgba(255,255,255,.055);
+    border:1px solid rgba(255,255,255,.12);
+    padding:6px 12px; border-radius:999px;
+  }
+  .pill b{ color:#fff; font-weight:600; }
+
+  /* ---------- MOTIVATION ---------- */
+  .mot-grid{ display:grid; grid-template-columns:1.45fr 1fr; gap:34px; align-items:start; }
+  .mot-copy p{ margin:0 0 16px; color:#33405c; }
+  .mot-copy p:last-child{ margin-bottom:0; }
+  .mot-copy strong{ color:var(--text); font-weight:600; }
+  .mot-side{ display:grid; gap:16px; align-content:start; }
+
+  .quote-card{
+    background:linear-gradient(160deg, #eef0ff 0%, #ffffff 65%);
+    border:1px solid #dfe4fb; border-radius:var(--radius);
+    padding:26px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .quote-card .q-kicker{
+    font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--accent);
+  }
+  .quote-card blockquote{
+    margin:10px 0 14px;
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.18rem; font-weight:600; line-height:1.35; letter-spacing:-.01em;
+  }
+  .quote-card p{ margin:0; font-size:.9rem; color:var(--muted); }
+
+  .glance-card h3{ margin:0; font-size:1rem; font-weight:600; }
+  .glance{ margin-top:14px; border-top:1px solid #e6eaf5; }
+  .glance-row{
+    display:flex; justify-content:space-between; gap:14px;
+    padding:10px 0; border-bottom:1px solid #edf0f8; font-size:.9rem;
+  }
+  .glance-row:last-child{ border-bottom:none; }
+  .glance-row span{ color:var(--muted); }
+  .glance-row b{
+    font-family:'Space Grotesk', sans-serif; font-weight:600;
+    color:var(--text); text-align:right;
+  }
+
+  /* ---------- ARCHITECTURE / PIPELINES ---------- */
+  .pipe-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; align-items:start; }
+  .pipe-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .pipe-head{ display:flex; gap:14px; align-items:flex-start; }
+  .pipe-icon{
+    flex:0 0 auto; width:42px; height:42px; border-radius:12px;
+    display:grid; place-items:center; color:#fff;
+    font-family:'Space Grotesk', sans-serif; font-weight:700; font-size:.95rem;
+    background:linear-gradient(135deg, var(--accent), var(--accent-2));
+  }
+  .pipe-card.alt .pipe-icon{ background:linear-gradient(135deg, #0ea5e9, #14b8a6); }
+  .pipe-head h3{ margin:2px 0 4px; font-size:1.08rem; font-weight:700; }
+  .pipe-head p{ margin:0; font-size:.88rem; color:var(--muted); }
+
+  .steps{ list-style:none; margin:24px 0 0; padding:0; }
+  .step{
+    position:relative; display:grid; grid-template-columns:32px 1fr;
+    gap:14px; padding-bottom:22px;
+  }
+  .step:last-child{ padding-bottom:0; }
+  .step:not(:last-child)::before{
+    content:""; position:absolute; left:15px; top:32px; bottom:2px; width:2px;
+    background:linear-gradient(180deg, #c7d2fe, #dbeafe);
+  }
+  .step-num{
+    width:32px; height:32px; border-radius:50%;
+    display:grid; place-items:center;
+    font-family:'Space Grotesk', sans-serif; font-size:.82rem; font-weight:700;
+    color:var(--accent); background:var(--accent-soft); border:1px solid #dfe3ff;
+  }
+  .pipe-card.alt .step-num{ color:#0369a1; background:#e0f2fe; border-color:#bae6fd; }
+  .step h4{ margin:5px 0 4px; font-size:.96rem; font-weight:600; }
+  .step p{ margin:0; font-size:.9rem; color:#42506e; }
+  .step code{
+    font-family:ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size:.84em; background:#f1f4fa; border:1px solid #e2e8f3;
+    padding:1px 5px; border-radius:5px; color:#334155;
+  }
+
+  /* ---------- RESULTS ---------- */
+  .result-cards{ display:grid; grid-template-columns:repeat(3, 1fr); gap:16px; }
+  .model-card{
+    position:relative; overflow:hidden;
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:24px 26px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .model-card::before{
+    content:""; position:absolute; left:0; top:0; bottom:0; width:4px;
+    background:var(--line);
+  }
+  .model-card.qwen::before{ background:var(--accent); }
+  .model-card.glm::before{ background:var(--accent-2); }
+  .model-card.delta::before{ background:linear-gradient(180deg, var(--accent), var(--accent-2)); }
+  .model-top{ display:flex; align-items:center; gap:9px; }
+  .model-name{ font-size:.86rem; font-weight:600; color:#33405c; }
+  .model-score{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:2.05rem; font-weight:700; line-height:1.15;
+    margin-top:10px; letter-spacing:-.02em;
+  }
+  .model-score small{ font-size:.9rem; font-weight:600; color:var(--muted); letter-spacing:0; }
+  .model-meta{ margin-top:6px; font-size:.82rem; color:var(--muted); }
+
+  .dot{
+    display:inline-block; width:10px; height:10px; border-radius:50%; flex:0 0 auto;
+  }
+  .dot.qwen{ background:var(--accent); }
+  .dot.glm{ background:var(--accent-2); }
+
+  /* ---------- CHART ---------- */
+  .chart-card{
+    margin-top:20px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:28px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .chart-head{
+    display:flex; flex-wrap:wrap; justify-content:space-between;
+    gap:14px; align-items:flex-start; margin-bottom:22px;
+  }
+  .chart-head h3{ margin:0 0 4px; font-size:1.05rem; font-weight:700; }
+  .chart-head p{ margin:0; font-size:.86rem; color:var(--muted); }
+  .legend{
+    display:flex; flex-wrap:wrap; gap:16px;
+    font-size:.82rem; color:#3d4a68; padding-top:2px;
+  }
+  .legend span{ display:inline-flex; align-items:center; gap:8px; white-space:nowrap; }
+
+  .chart-scroll{ overflow-x:auto; padding-bottom:6px; }
+  .chart-shell{
+    display:grid; grid-template-columns:34px 1fr; gap:10px; min-width:680px;
+  }
+  .chart-y{ position:relative; height:280px; }
+  .chart-y span{
+    position:absolute; right:0; bottom:calc(var(--p) * 1%);
+    transform:translateY(50%);
+    font-size:.72rem; color:var(--muted); line-height:1;
+    font-variant-numeric:tabular-nums;
+  }
+  .chart-main{ min-width:0; }
+  .chart-plot{ position:relative; height:280px; }
+
+  .grid-line{
+    position:absolute; left:0; right:0;
+    bottom:calc(var(--p) * 1%);
+    border-top:1px solid #e8ecf5;
+  }
+  .grid-line.base{ border-top:1.5px solid #cbd5e1; }
+
+  .groups{ display:flex; gap:10px; padding:0 10px; }
+  .bars-row{ position:absolute; inset:0; align-items:flex-end; }
+
+  .bar-group{
+    flex:1 1 0; min-width:0; height:100%;
+    display:flex; align-items:flex-end; justify-content:center;
+  }
+  .bar-pair{
+    display:flex; align-items:flex-end; justify-content:center;
+    gap:4px; width:100%; height:100%;
+  }
+  .bar-item{
+    flex:0 1 30px; min-width:0; height:100%;
+    display:flex; flex-direction:column; justify-content:flex-end; align-items:center;
+  }
+  .bar{
+    width:100%; height:var(--h);
+    border-radius:4px 4px 0 0;
+    transition:height .9s cubic-bezier(.22,.61,.36,1);
+    transition-delay:var(--d, 0s);
+  }
+  .bar.qwen{ background:#4f46e5; }
+  .bar.glm{ background:#0ea5e9; }
+  .bar:hover{ filter:brightness(1.1); }
+  .bar-val{
+    font-size:.68rem; font-weight:600; color:#3d4a68;
+    margin-bottom:4px; line-height:1;
+    font-variant-numeric:tabular-nums; white-space:nowrap;
+  }
+
+  .labels-row{ padding-top:12px; }
+  .group-label{
+    flex:1 1 0; min-width:0; text-align:center;
+    font-size:.74rem; line-height:1.32; color:var(--muted);
+  }
+
+  .chart-note{
+    margin:16px 0 0; padding-top:14px;
+    border-top:1px solid var(--line);
+    font-size:.82rem; color:var(--muted);
+  }
+
+  /* bar grow-in only when JS is available */
+  .js .chart-plot .bar{ height:0; }
+  .js [data-reveal].in .chart-plot .bar{ height:var(--h); }
+
+  /* ---------- INSIGHTS ---------- */
+  .insights{
+    display:grid; grid-template-columns:repeat(3, 1fr);
+    gap:14px; margin-top:20px;
+  }
+  .insight{
+    background:#f8faff; border:1px solid #e5eaf6;
+    border-radius:14px; padding:18px 20px;
+  }
+  .insight small{
+    display:block; font-size:.72rem; font-weight:700;
+    letter-spacing:.1em; text-transform:uppercase; color:var(--muted);
+  }
+  .insight b{
+    display:block; font-family:'Space Grotesk', sans-serif;
+    font-size:1.35rem; font-weight:700; margin:6px 0 2px; letter-spacing:-.01em;
+  }
+  .insight span{ font-size:.85rem; color:#42506e; }
+
+  /* ---------- TABLE ---------- */
+  .table-card{
+    margin-top:20px; background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); padding:26px 28px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .table-card h3{ margin:0 0 4px; font-size:1.05rem; font-weight:700; }
+  .table-card > p{ margin:0 0 16px; font-size:.86rem; color:var(--muted); }
+  .table-wrap{ overflow-x:auto; }
+
+  table.results{
+    width:100%; border-collapse:collapse; min-width:620px; font-size:.9rem;
+  }
+  .results th, .results td{
+    padding:11px 12px; border-bottom:1px solid var(--line);
+    text-align:right; vertical-align:top;
+  }
+  .results th:first-child, .results td:first-child{ text-align:left; }
+  .results thead th{
+    font-size:.72rem; letter-spacing:.09em; text-transform:uppercase;
+    color:var(--muted); font-weight:700; padding-top:0; white-space:nowrap;
+  }
+  .results td b{
+    font-family:'Space Grotesk', sans-serif; font-weight:600; font-size:.95rem;
+  }
+  .results td small{ display:block; font-size:.76rem; color:var(--muted); }
+  .results tbody tr:hover{ background:#f9fbff; }
+  .results tfoot td{
+    border-bottom:none; border-top:2px solid #dbe2ef; font-weight:600;
+  }
+  .th-model{ display:inline-flex; align-items:center; gap:7px; }
+  .gap-pos{ color:#0b7a4b; }
+  .gap-neg{ color:#b42318; }
+  .gap-zero{ color:var(--muted); }
+
+  /* ---------- WEAKNESSES ---------- */
+  .weak-grid{ display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .weak-card{
+    background:var(--card); border:1px solid var(--line); border-radius:var(--radius);
+    padding:28px; box-shadow:0 1px 2px rgba(16,24,40,.04);
+  }
+  .weak-head{ display:flex; align-items:center; gap:10px; }
+  .weak-head h3{ margin:0; font-size:1.05rem; font-weight:700; }
+  .weak-sub{ margin:6px 0 20px; font-size:.86rem; color:var(--muted); }
+  .weak-list{ list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+  .weak-list li{
+    display:grid; grid-template-columns:26px 1fr; gap:12px;
+    font-size:.94rem; color:#33405c;
+  }
+  .weak-list .n{
+    width:26px; height:26px; border-radius:8px;
+    display:grid; place-items:center;
+    font-family:'Space Grotesk', sans-serif; font-size:.78rem; font-weight:700;
+    background:var(--accent-soft); color:var(--accent); border:1px solid #dfe3ff;
+  }
+  .weak-card.glm .n{ background:#e0f2fe; color:#0369a1; border-color:#bae6fd; }
+  .weak-foot{
+    margin-top:20px; padding-top:16px; border-top:1px solid var(--line);
+    font-size:.82rem; color:var(--muted);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 900px){
+    .about-grid{ grid-template-columns:1fr; gap:28px; }
+    .stats{ grid-template-columns:repeat(2, 1fr); }
+    .mot-grid{ grid-template-columns:1fr; gap:26px; }
+    .pipe-grid{ grid-template-columns:1fr; }
+    .result-cards{ grid-template-columns:1fr; }
+    .insights{ grid-template-columns:1fr; }
+    .weak-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width: 720px){
+    .nav-links{ display:none; }
+    .hero{ padding:60px 0 56px; }
+    .hero.project{ padding:56px 0 52px; }
+    section.block{ padding:56px 0; }
+    .interest-card{ padding:24px; }
+    .pipe-card, .chart-card, .table-card, .weak-card, .model-card{ padding:22px; }
+    .contact-panel{ padding:44px 24px; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .js .chart-plot .bar{ height:var(--h); transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Leo's homepage">
+      <span aria-hidden="true">LM</span>
+    </a>
+    <nav class="nav-links">
+      <a href="project.html" aria-current="page">Projects</a>
+    </nav>
+    <details class="nav-more">
+      <summary class="nav-more-toggle" aria-controls="more-menu">
+        More <span class="nav-more-caret" aria-hidden="true">▾</span>
+      </summary>
+      <nav class="nav-more-menu" id="more-menu" aria-label="More pages">
+        <a href="index.html">Home</a>
+        <a href="click-toys.html">Click Toys</a>
+        <a href="mini-games.html">Mini Games A</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<!-- ============ HERO / IMPACT ============ -->
+<section class="hero project">
+  <div class="wrap">
+    <div class="eyebrow"><i></i> Research Project · Benchmark Dashboard</div>
+
+    <h1>Automated Climate Science <em>Benchmark</em> for Vision-Language Models</h1>
+
+    <p class="lead">
+      Are VLMs reliable as AI agents for climate science? This benchmark tests
+      vision-language models on real climate visualisations — 494 events across
+      10 categories, with 3,430 expert-verified questions generated automatically
+      and scored against ground truth.
+    </p>
+
+    <div class="pill-row">
+      <span class="pill">Automated question generation</span>
+      <span class="pill"><b>Qwen3-VL-32B-Instruct</b></span>
+      <span class="pill"><b>GLM-4.6V</b></span>
+      <span class="pill">3 weaknesses identified per VLM</span>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>10</b><small>Event categories</small></div>
+      <div class="stat"><b>494</b><small>Climate events</small></div>
+      <div class="stat"><b>3,430</b><small>Expert-verified questions</small></div>
+      <div class="stat"><b>2</b><small>VLMs evaluated</small></div>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#results">View results ↓</a>
+    </div>
+  </div>
+</section>
+
+<main>
+
+  <!-- ============ MOTIVATION ============ -->
+  <section class="block" id="motivation">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Motivation</div>
+        <h2>Are VLMs reliable as AI agents for climate science?</h2>
+        <p>
+          A direct question, answered with an automatically generated and
+          expert-verified benchmark over real climate visualisations.
+        </p>
+      </div>
+
+      <div class="mot-grid">
+        <div class="mot-copy" data-reveal>
+          <p>
+            Vision-language models are increasingly proposed as agents that can
+            inspect a chart, read a map, and act on what they see. Climate science
+            is an unforgiving test of that claim: the evidence is visual and
+            quantitative at once — colour scales, contour maps, regional coverage,
+            and slow trends that are easy to miss.
+          </p>
+          <p>
+            This project asks the question directly —
+            <strong>are VLMs reliable as AI agents for climate science?</strong> —
+            and answers it with a benchmark built from <strong>494 events</strong>
+            across <strong>10 categories</strong>, yielding
+            <strong>3,430 expert-verified questions</strong>.
+          </p>
+          <p>
+            Every question is tied to a real climate visualisation and has a
+            checked answer, so failures can be traced to specific visual-reasoning
+            weaknesses rather than vague impressions. Questions are generated
+            automatically, then vetted by experts before entering the final
+            dataset.
+          </p>
+        </div>
+
+        <div class="mot-side">
+          <div class="quote-card" data-reveal>
+            <div class="q-kicker">The question</div>
+            <blockquote>“Are VLMs reliable as AI agents for climate science?”</blockquote>
+            <p>
+              A benchmark is only useful if its answers are checked. Here, every
+              item is tied to a visualisation and verified by an expert.
+            </p>
+          </div>
+
+          <aside class="interest-card glance-card" data-reveal>
+            <h3>Benchmark at a glance</h3>
+            <div class="glance">
+              <div class="glance-row"><span>Events</span><b>494</b></div>
+              <div class="glance-row"><span>Event categories</span><b>10</b></div>
+              <div class="glance-row"><span>Expert-verified questions</span><b>3,430</b></div>
+              <div class="glance-row"><span>Question formats</span><b>MCQ &amp; OEQ</b></div>
+              <div class="glance-row"><span>Models evaluated</span><b>Qwen3-VL-32B-Instruct &amp; GLM-4.6V</b></div>
+              <div class="glance-row"><span>Weaknesses identified</span><b>3 per model</b></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ BENCHMARK ARCHITECTURE ============ -->
+  <section class="block" id="architecture">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Benchmark architecture</div>
+        <h2>From raw climate data to scored model responses</h2>
+        <p>
+          Two automated pipelines: one builds the benchmark, the other invokes,
+          scores and audits the models.
+        </p>
+      </div>
+
+      <div class="pipe-grid">
+        <!-- Generation pipeline -->
+        <article class="pipe-card" data-reveal>
+          <div class="pipe-head">
+            <div class="pipe-icon" aria-hidden="true">Q</div>
+            <div>
+              <h3>Automatic question generation</h3>
+              <p>From climate data API to expert-verified JSON.</p>
+            </div>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div>
+                <h4>Data collection</h4>
+                <p>Download climate data via API where available.</p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div>
+                <h4>Data analysis &amp; visualization</h4>
+                <p>
+                  Compute spatial or temporal features and generate visualizations
+                  based on the data.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div>
+                <h4>Question generation</h4>
+                <p>
+                  Produce MCQs and OEQs with computed features and distractors.
+                  Store features and generated questions in <code>JSON</code> format.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">4</div>
+              <div>
+                <h4>Expert verification</h4>
+                <p>
+                  Vet visualization validity and answer correctness before final
+                  dataset inclusion.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </article>
+
+        <!-- Evaluation pipeline -->
+        <article class="pipe-card alt" data-reveal>
+          <div class="pipe-head">
+            <div class="pipe-icon" aria-hidden="true">E</div>
+            <div>
+              <h3>Evaluation pipeline</h3>
+              <p>Uniform prompting, exact-match scoring, and error analysis.</p>
+            </div>
+          </div>
+
+          <ol class="steps">
+            <li class="step">
+              <div class="step-num" aria-hidden="true">1</div>
+              <div>
+                <h4>Question selection</h4>
+                <p>
+                  Select questions per event and task so every model sees the same
+                  items under the same prompt protocol.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">2</div>
+              <div>
+                <h4>VLM invocation</h4>
+                <p>
+                  Invoke GLM-4.6V and Qwen3-VL with uniform prompts. Extract the
+                  selected letter and model reasoning, and store them in
+                  <code>JSON</code>.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">3</div>
+              <div>
+                <h4>Automated scoring</h4>
+                <p>
+                  Exact option match against expert ground truth. Compute per-event
+                  and per-task accuracy.
+                </p>
+              </div>
+            </li>
+            <li class="step">
+              <div class="step-num" aria-hidden="true">4</div>
+              <div>
+                <h4>Error analysis</h4>
+                <p>
+                  Produce a model error analysis report and per-task error CSVs
+                  including model reasoning for both models.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS ============ -->
+  <section class="block" id="results">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Results</div>
+        <h2>Accuracy across tasks</h2>
+        <p>
+          Both models received uniform prompts on identical questions. Scoring is
+          exact option match against expert ground truth; unanswered items count as
+          incorrect.
+        </p>
+      </div>
+
+      <!-- Overall cards -->
+      <div class="result-cards">
+        <div class="model-card qwen" data-reveal>
+          <div class="model-top">
+            <span class="dot qwen" aria-hidden="true"></span>
+            <span class="model-name">Qwen3-VL-32B-Instruct</span>
+          </div>
+          <div class="model-score">69.5%</div>
+          <div class="model-meta">803 / 1,156 correct · 34 unanswered</div>
+        </div>
+
+        <div class="model-card glm" data-reveal>
+          <div class="model-top">
+            <span class="dot glm" aria-hidden="true"></span>
+            <span class="model-name">GLM-4.6V</span>
+          </div>
+          <div class="model-score">73.2%</div>
+          <div class="model-meta">846 / 1,156 correct · 5 unanswered</div>
+        </div>
+
+        <div class="model-card delta" data-reveal>
+          <div class="model-top">
+            <span class="model-name">Head-to-head</span>
+          </div>
+          <div class="model-score">+3.7 <small>pts</small></div>
+          <div class="model-meta">GLM-4.6V ahead overall · identical prompts</div>
+        </div>
+      </div>
+
+      <!-- Chart -->
+      <div class="chart-card" data-reveal>
+        <div class="chart-head">
+          <div>
+            <h3>Accuracy per task</h3>
+            <p>Exact-option-match accuracy across 8 evaluated tasks (1,156 MCQs)</p>
+          </div>
+          <div class="legend" aria-hidden="true">
+            <span><i class="dot qwen"></i> Qwen3-VL-32B-Instruct</span>
+            <span><i class="dot glm"></i> GLM-4.6V</span>
+          </div>
+        </div>
+
+        <div class="chart-scroll">
+          <div class="chart-shell" role="group" aria-label="Grouped bar chart of accuracy per task for Qwen3-VL-32B-Instruct and GLM-4.6V">
+
+            <!-- Y axis -->
+            <div class="chart-y" aria-hidden="true">
+              <span style="--p:100">1.0</span>
+              <span style="--p:80">0.8</span>
+              <span style="--p:60">0.6</span>
+              <span style="--p:40">0.4</span>
+              <span style="--p:20">0.2</span>
+              <span style="--p:0">0.0</span>
+            </div>
+
+            <div class="chart-main">
+              <div class="chart-plot">
+                <div class="grid-line" style="--p:100"></div>
+                <div class="grid-line" style="--p:80"></div>
+                <div class="grid-line" style="--p:60"></div>
+                <div class="grid-line" style="--p:40"></div>
+                <div class="grid-line" style="--p:20"></div>
+                <div class="grid-line base" style="--p:0"></div>
+
+                <div class="groups bars-row">
+
+                  <!-- 1. co2_emissions_trend -->
+                  <div class="bar-group" style="--d:.05s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.72</span>
+                        <div class="bar qwen" style="--h:72.5%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, CO2 emissions trend: 72.5 percent, 29 of 40"
+                             title="Qwen3-VL-32B-Instruct · 72.5% (29/40)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.72</span>
+                        <div class="bar glm" style="--h:72.5%" role="img"
+                             aria-label="GLM-4.6V, CO2 emissions trend: 72.5 percent, 29 of 40"
+                             title="GLM-4.6V · 72.5% (29/40)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 2. country_level_CO2_map -->
+                  <div class="bar-group" style="--d:.11s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.70</span>
+                        <div class="bar qwen" style="--h:70%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, country-level CO2 map: 70 percent, 42 of 60"
+                             title="Qwen3-VL-32B-Instruct · 70.0% (42/60)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.75</span>
+                        <div class="bar glm" style="--h:75%" role="img"
+                             aria-label="GLM-4.6V, country-level CO2 map: 75 percent, 45 of 60"
+                             title="GLM-4.6V · 75.0% (45/60)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 3. extreme_precipitation -->
+                  <div class="bar-group" style="--d:.17s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.79</span>
+                        <div class="bar qwen" style="--h:78.571%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, extreme precipitation: 78.6 percent, 352 of 448"
+                             title="Qwen3-VL-32B-Instruct · 78.6% (352/448)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.80</span>
+                        <div class="bar glm" style="--h:80.357%" role="img"
+                             aria-label="GLM-4.6V, extreme precipitation: 80.4 percent, 360 of 448"
+                             title="GLM-4.6V · 80.4% (360/448)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 4. high_risk_precipitation -->
+                  <div class="bar-group" style="--d:.23s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.74</span>
+                        <div class="bar qwen" style="--h:74.375%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, high-risk precipitation: 74.4 percent, 119 of 160"
+                             title="Qwen3-VL-32B-Instruct · 74.4% (119/160)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.72</span>
+                        <div class="bar glm" style="--h:72.5%" role="img"
+                             aria-label="GLM-4.6V, high-risk precipitation: 72.5 percent, 116 of 160"
+                             title="GLM-4.6V · 72.5% (116/160)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 5. highrisk_temp -->
+                  <div class="bar-group" style="--d:.29s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.35</span>
+                        <div class="bar qwen" style="--h:35.156%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, high-risk temperature: 35.2 percent, 45 of 128"
+                             title="Qwen3-VL-32B-Instruct · 35.2% (45/128)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.36</span>
+                        <div class="bar glm" style="--h:35.938%" role="img"
+                             aria-label="GLM-4.6V, high-risk temperature: 35.9 percent, 46 of 128"
+                             title="GLM-4.6V · 35.9% (46/128)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 6. point_precipitation_forecast -->
+                  <div class="bar-group" style="--d:.35s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.77</span>
+                        <div class="bar qwen" style="--h:76.5625%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, point precipitation forecast: 76.6 percent, 98 of 128"
+                             title="Qwen3-VL-32B-Instruct · 76.6% (98/128)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.77</span>
+                        <div class="bar glm" style="--h:76.5625%" role="img"
+                             aria-label="GLM-4.6V, point precipitation forecast: 76.6 percent, 98 of 128"
+                             title="GLM-4.6V · 76.6% (98/128)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 7. point_temp -->
+                  <div class="bar-group" style="--d:.41s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.51</span>
+                        <div class="bar qwen" style="--h:50.781%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, point temperature: 50.8 percent, 65 of 128"
+                             title="Qwen3-VL-32B-Instruct · 50.8% (65/128)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.87</span>
+                        <div class="bar glm" style="--h:86.719%" role="img"
+                             aria-label="GLM-4.6V, point temperature: 86.7 percent, 111 of 128"
+                             title="GLM-4.6V · 86.7% (111/128)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- 8. tropical_cyclone -->
+                  <div class="bar-group" style="--d:.47s">
+                    <div class="bar-pair">
+                      <div class="bar-item">
+                        <span class="bar-val">0.83</span>
+                        <div class="bar qwen" style="--h:82.8125%" role="img"
+                             aria-label="Qwen3-VL-32B-Instruct, tropical cyclone: 82.8 percent, 53 of 64"
+                             title="Qwen3-VL-32B-Instruct · 82.8% (53/64)"></div>
+                      </div>
+                      <div class="bar-item">
+                        <span class="bar-val">0.64</span>
+                        <div class="bar glm" style="--h:64.0625%" role="img"
+                             aria-label="GLM-4.6V, tropical cyclone: 64.1 percent, 41 of 64"
+                             title="GLM-4.6V · 64.1% (41/64)"></div>
+                      </div>
+                    </div>
+                  </div>
+
+                </div><!-- /bars-row -->
+              </div><!-- /chart-plot -->
+
+              <!-- X labels (same flex layout as bars so they stay aligned) -->
+              <div class="groups labels-row" aria-hidden="true">
+                <div class="group-label">CO₂ emissions trend</div>
+                <div class="group-label">Country-level CO₂ map</div>
+                <div class="group-label">Extreme precipitation</div>
+                <div class="group-label">High-risk precipitation</div>
+                <div class="group-label">High-risk temperature</div>
+                <div class="group-label">Point precipitation forecast</div>
+                <div class="group-label">Point temperature</div>
+                <div class="group-label">Tropical cyclone</div>
+              </div>
+            </div><!-- /chart-main -->
+          </div><!-- /chart-shell -->
+        </div><!-- /chart-scroll -->
+
+        <p class="chart-note">
+          Bars show exact-option-match accuracy against expert ground truth. Task
+          order follows the benchmark report. Hover a bar for raw counts.
+        </p>
+      </div><!-- /chart-card -->
+
+      <!-- Insights -->
+      <div class="insights" data-reveal>
+        <div class="insight">
+          <small>Hardest task · both models</small>
+          <b>35–36%</b>
+          <span>High-risk temperature — the lowest accuracy across the benchmark.</span>
+        </div>
+        <div class="insight">
+          <small>Largest model gap</small>
+          <b>+35.9 pts</b>
+          <span>Point temperature: GLM-4.6V 86.7% vs Qwen3-VL-32B 50.8%.</span>
+        </div>
+        <div class="insight">
+          <small>Where Qwen leads</small>
+          <b>82.8%</b>
+          <span>Tropical cyclone, 18.8 pts ahead of GLM-4.6V (64.1%).</span>
+        </div>
+      </div>
+
+      <!-- Per-task table -->
+      <div class="table-card" data-reveal>
+        <h3>Per-task breakdown</h3>
+        <p>
+          Correct / total MCQs per task. Unanswered items (Qwen: 34, GLM: 5) are
+          counted as incorrect in the accuracy figures.
+        </p>
+
+        <div class="table-wrap">
+          <table class="results">
+            <caption class="sr-only">
+              Per-task accuracy for Qwen3-VL-32B-Instruct and GLM-4.6V, including
+              correct and total question counts and the gap between models.
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Task</th>
+                <th scope="col"><span class="th-model"><i class="dot qwen" aria-hidden="true"></i>Qwen3-VL</span></th>
+                <th scope="col"><span class="th-model"><i class="dot glm" aria-hidden="true"></i>GLM-4.6V</span></th>
+                <th scope="col">Δ (GLM − Qwen)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>CO₂ emissions trend</td>
+                <td><b>72.5%</b><small>29 / 40</small></td>
+                <td><b>72.5%</b><small>29 / 40</small></td>
+                <td class="gap-zero">0.0</td>
+              </tr>
+              <tr>
+                <td>Country-level CO₂ map</td>
+                <td><b>70.0%</b><small>42 / 60</small></td>
+                <td><b>75.0%</b><small>45 / 60</small></td>
+                <td class="gap-pos">+5.0</td>
+              </tr>
+              <tr>
+                <td>Extreme precipitation</td>
+                <td><b>78.6%</b><small>352 / 448</small></td>
+                <td><b>80.4%</b><small>360 / 448</small></td>
+                <td class="gap-pos">+1.8</td>
+              </tr>
+              <tr>
+                <td>High-risk precipitation</td>
+                <td><b>74.4%</b><small>119 / 160</small></td>
+                <td><b>72.5%</b><small>116 / 160</small></td>
+                <td class="gap-neg">−1.9</td>
+              </tr>
+              <tr>
+                <td>High-risk temperature</td>
+                <td><b>35.2%</b><small>45 / 128</small></td>
+                <td><b>35.9%</b><small>46 / 128</small></td>
+                <td class="gap-pos">+0.8</td>
+              </tr>
+              <tr>
+                <td>Point precipitation forecast</td>
+                <td><b>76.6%</b><small>98 / 128</small></td>
+                <td><b>76.6%</b><small>98 / 128</small></td>
+                <td class="gap-zero">0.0</td>
+              </tr>
+              <tr>
+                <td>Point temperature</td>
+                <td><b>50.8%</b><small>65 / 128</small></td>
+                <td><b>86.7%</b><small>111 / 128</small></td>
+                <td class="gap-pos">+35.9</td>
+              </tr>
+              <tr>
+                <td>Tropical cyclone</td>
+                <td><b>82.8%</b><small>53 / 64</small></td>
+                <td><b>64.1%</b><small>41 / 64</small></td>
+                <td class="gap-neg">−18.8</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td>All tasks</td>
+                <td><b>69.5%</b><small>803 / 1,156</small></td>
+                <td><b>73.2%</b><small>846 / 1,156</small></td>
+                <td class="gap-pos">+3.7</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ERROR ANALYSIS / WEAKNESSES ============ -->
+  <section class="block" id="error-analysis">
+    <div class="wrap">
+      <div class="section-head" data-reveal>
+        <div class="kicker">Error analysis</div>
+        <h2>Three recurring weaknesses per model</h2>
+        <p>
+          Automated scoring was followed by a structured error analysis. Each
+          model's failures cluster into three recurring modes, reported with
+          per-task error CSVs that retain the model's reasoning.
+        </p>
+      </div>
+
+      <div class="weak-grid">
+        <article class="weak-card qwen" data-reveal>
+          <div class="weak-head">
+            <span class="dot qwen" aria-hidden="true"></span>
+            <h3>Qwen3-VL-32B-Instruct</h3>
+          </div>
+          <p class="weak-sub">3 weaknesses identified</p>
+
+          <ol class="weak-list">
+            <li>
+              <span class="n" aria-hidden="true">1</span>
+              <span>Misinterpretation of graph based on the color scale.</span>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">2</span>
+              <span>Poor estimation of coverage of regions.</span>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">3</span>
+              <span>Inconsistency between the reasoning and the answer.</span>
+            </li>
+          </ol>
+
+          <div class="weak-foot">
+            Lowest-scoring task: high-risk temperature (35.2%).
+          </div>
+        </article>
+
+        <article class="weak-card glm" data-reveal>
+          <div class="weak-head">
+            <span class="dot glm" aria-hidden="true"></span>
+            <h3>GLM-4.6V</h3>
+          </div>
+          <p class="weak-sub">3 weaknesses identified</p>
+
+          <ol class="weak-list">
+            <li>
+              <span class="n" aria-hidden="true">1</span>
+              <span>Analytical failures in mapping visual legend limits to observed data values.</span>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">2</span>
+              <span>Poor spatial area estimation for textured or high-confidence regions.</span>
+            </li>
+            <li>
+              <span class="n" aria-hidden="true">3</span>
+              <span>Failure to detect gradual trends and subtle directional changes.</span>
+            </li>
+          </ol>
+
+          <div class="weak-foot">
+            Lowest-scoring task: high-risk temperature (35.9%).
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PAPER CTA ============ -->
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>© <span id="year">2026</span> Lai Ming Long, Leo</div>
+  </div>
+</footer>
+
+<script>
+  // Mark JS as available so reveal animations only apply when JS runs
+  document.documentElement.classList.add('js');
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // "More" dropdown: close on outside click or Escape
+  const navMore = document.querySelector('.nav-more');
+  if (navMore) {
+    const navMoreToggle = navMore.querySelector('summary');
+
+    document.addEventListener('click', (event) => {
+      if (navMore.open && !navMore.contains(event.target)) {
+        navMore.open = false;
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMore.open) {
+        navMore.open = false;
+        navMoreToggle.focus();
+      }
+    });
+  }
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('[data-reveal]');
+
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    revealEls.forEach((el, i) => {
+      el.style.transitionDelay = Math.min(i % 4, 3) * 70 + 'ms';
+      io.observe(el);
+    });
+  } else {
+    revealEls.forEach((el) => el.classList.add('in'));
+  }
+</script>
+
+</body>
+</html>
